@@ -1,0 +1,380 @@
+# ============================================================
+# ABYSS — moody glass for Home Assistant
+# NO DEPENDENCIES. Pure theme variables — card-mod not required.
+# ============================================================
+# ARCHITECTURE NOTE — READ BEFORE ADDING card-mod BACK:
+# Everything here is stock HA theme variables, applied by core
+# before first paint. card-mod injects stylesheets into each
+# card's shadow root AFTER registering, which on a warm-cache
+# refresh can lose the race and leave cards unstyled. That was
+# the "works on first load, breaks on refresh" bug.
+#
+# NO BACKDROP-FILTER either. WebKit fails to invalidate it on
+# lazy-mounted cards (iPad shows no card background until manual
+# refresh). It is also unnecessary: the canvas is a smooth
+# gradient, and blurring a smooth gradient returns the same
+# gradient. The translucent fill below is the derived composite
+# equivalent of blur(24px) saturate(108%) brightness(0.86).
+#
+# BACKGROUND NOTE — the gradient is a pure 90deg linear with NO
+# vertical component. Deliberate:
+#   * `background-attachment: fixed` is broken in iOS Safari.
+#   * Without `fixed`, vertical structure stretches across the
+#     full DOCUMENT height, washing the visible area to black.
+#
+# TUNING, in order of impact:
+# glass-top / glass-btm : card fill, top and bottom. Lower alpha
+#                         shows more background. Keep btm darker
+#                         than top — that difference is depth.
+# glass-rim             : inner perimeter glow that defines the
+#                         card edge.
+# glass-edge-top        : 1px top highlight.
+# glow-peak             : brightest canvas colour. RAISE GREEN
+#                         for turquoise, lower for colder blue.
+# glow-pos              : where the bright band sits. 50% = centre.
+# ============================================================
+
+Glass Abyss:
+  modes:
+    dark:
+      # ---------- palette ----------
+      glass-top: "rgba(16, 38, 52, 0.28)"
+      glass-btm: "rgba(6, 16, 24, 0.34)"
+      glass-rim: "rgba(158, 205, 228, 0.20)"
+      glass-edge: "rgba(148, 192, 216, 0.24)"
+      glass-edge-top: "rgba(206, 232, 244, 0.34)"
+
+      surface-1: "#0C1E2A"
+      surface-2: "#132E3D"
+      surface-3: "#1A3B4D"
+      hairline: "rgba(216, 231, 239, 0.26)"
+
+      canvas-edge: "#061019"
+      canvas-mid: "#0D2635"
+      glow-peak: "#1A4E68"
+      glow-pos: "38%"
+
+      accent: "#E08640"
+      accent-bright: "#F09A4E"
+      accent-soft: "rgba(224, 134, 64, 0.16)"
+      ink: "#DCE9EF"
+      ink-dim: "rgba(220, 233, 239, 0.68)"
+
+      # ---------- canvas ----------
+      lovelace-background: >-
+        linear-gradient(90deg,
+          var(--canvas-edge) 0%,
+          var(--canvas-mid) 16%,
+          var(--glow-peak) var(--glow-pos),
+          var(--canvas-mid) 74%,
+          var(--canvas-edge) 100%)
+      primary-background-color: "var(--canvas-edge)"
+      secondary-background-color: "var(--surface-1)"
+
+      # ---------- THE GLASS (was card-mod, now stock vars) ----------
+      ha-card-background: >-
+        linear-gradient(180deg, var(--glass-top) 0%, var(--glass-btm) 100%)
+      card-background-color: "var(--surface-1)"
+      ha-card-border-radius: "20px"
+      ha-card-border-width: "0"
+      ha-card-box-shadow: >-
+        inset 0 0 0 1px var(--glass-edge),
+        inset 0 1px 0 0 var(--glass-edge-top),
+        inset 0 0 26px -10px var(--glass-rim),
+        inset 0 -16px 30px -24px rgba(0, 0, 0, 0.40)
+
+      # ---------- text ----------
+      primary-text-color: "var(--ink)"
+      secondary-text-color: "var(--ink-dim)"
+      text-primary-color: "var(--ink)"
+      disabled-text-color: "rgba(220, 233, 239, 0.34)"
+
+      # ---------- accents ----------
+      primary-color: "var(--accent)"
+      # ---- dropdown / picker selected-row tokens (follow primary-color) ----
+      ha-color-fill-primary-quiet-resting: "color-mix(in srgb, var(--primary-color) 16%, transparent)"
+      ha-color-fill-primary-quiet-hover: "color-mix(in srgb, var(--primary-color) 24%, transparent)"
+      ha-color-fill-primary-quiet-active: "color-mix(in srgb, var(--primary-color) 16%, transparent)"
+      ha-color-fill-primary-normal-resting: "color-mix(in srgb, var(--primary-color) 24%, transparent)"
+      ha-color-fill-primary-normal-hover: "color-mix(in srgb, var(--primary-color) 32%, transparent)"
+      ha-color-fill-primary-normal-active: "color-mix(in srgb, var(--primary-color) 24%, transparent)"
+      ha-color-on-primary-quiet: "var(--primary-color)"
+      ha-color-on-primary-normal: "var(--primary-text-color)"
+      ha-color-border-primary-quiet: "color-mix(in srgb, var(--primary-color) 40%, transparent)"
+      ha-color-border-primary-normal: "color-mix(in srgb, var(--primary-color) 60%, transparent)"
+      ha-color-fill-neutral-normal-resting: "color-mix(in srgb, var(--primary-text-color) 10%, transparent)"
+      ha-color-fill-neutral-normal-hover: "color-mix(in srgb, var(--primary-text-color) 16%, transparent)"
+      ha-color-fill-neutral-normal-active: "color-mix(in srgb, var(--primary-text-color) 12%, transparent)"
+      ha-color-on-neutral-quiet: "var(--secondary-text-color)"
+      ha-color-on-neutral-normal: "var(--secondary-text-color)"
+      accent-color: "var(--accent)"
+      state-icon-active-color: "var(--accent)"
+      paper-item-icon-active-color: "var(--accent)"
+      paper-item-icon-color: "rgba(220, 233, 239, 0.46)"
+      state-icon-color: "rgba(220, 233, 239, 0.46)"
+      switch-checked-color: "var(--accent)"
+      switch-unchecked-color: "rgba(220, 233, 239, 0.24)"
+      divider-color: "rgba(255, 255, 255, 0.08)"
+      ha-slider-color: "var(--accent)"
+
+      # ---------- chrome ----------
+      app-header-background-color: "rgba(6, 16, 25, 0.82)"
+      app-header-text-color: "var(--ink)"
+      sidebar-background-color: "rgba(6, 16, 25, 0.92)"
+      sidebar-text-color: "var(--ink-dim)"
+      sidebar-icon-color: "rgba(220, 233, 239, 0.46)"
+      sidebar-selected-icon-color: "var(--accent)"
+      sidebar-selected-text-color: "var(--accent)"
+
+      # ---------- MD3 (dropdown lists / combo boxes) ----------
+      md-sys-color-surface: "var(--surface-1)"
+      md-sys-color-surface-dim: "var(--surface-1)"
+      md-sys-color-surface-bright: "var(--surface-3)"
+      md-sys-color-surface-container-lowest: "var(--surface-1)"
+      md-sys-color-surface-container-low: "var(--surface-1)"
+      md-sys-color-surface-container: "var(--surface-2)"
+      md-sys-color-surface-container-high: "var(--surface-2)"
+      md-sys-color-surface-container-highest: "var(--surface-3)"
+      md-sys-color-surface-variant: "var(--surface-2)"
+      md-sys-color-on-surface: "var(--ink)"
+      md-sys-color-on-surface-variant: "var(--ink-dim)"
+      md-sys-color-inverse-surface: "var(--ink)"
+      md-sys-color-inverse-on-surface: "var(--surface-1)"
+      md-sys-color-primary: "var(--accent)"
+      md-sys-color-on-primary: "#1A0E04"
+      md-sys-color-primary-container: "var(--accent-soft)"
+      md-sys-color-on-primary-container: "var(--accent-bright)"
+      md-sys-color-secondary: "var(--accent)"
+      md-sys-color-on-secondary: "#1A0E04"
+      md-sys-color-secondary-container: "var(--accent-soft)"
+      md-sys-color-on-secondary-container: "var(--accent-bright)"
+      md-sys-color-outline: "var(--hairline)"
+      md-sys-color-outline-variant: "rgba(220, 233, 239, 0.16)"
+      md-sys-color-background: "var(--surface-1)"
+      md-sys-color-on-background: "var(--ink)"
+
+      # ---------- dialogs (OPAQUE) ----------
+      ha-dialog-border-radius: "24px"
+      ha-dialog-surface-background: "var(--surface-1)"
+      mdc-dialog-scrim-color: "rgba(0, 6, 11, 0.86)"
+      mdc-theme-surface: "var(--surface-1)"
+      mdc-theme-on-surface: "var(--ink)"
+      mdc-theme-primary: "var(--accent)"
+      mdc-theme-secondary: "var(--accent)"
+      mdc-theme-text-primary-on-background: "var(--ink)"
+      mdc-theme-text-secondary-on-background: "var(--ink-dim)"
+      mdc-dialog-heading-ink-color: "var(--ink)"
+      mdc-dialog-content-ink-color: "var(--ink)"
+
+      # ---------- inputs (MDC + legacy) ----------
+      mdc-text-field-fill-color: "var(--surface-2)"
+      mdc-text-field-ink-color: "var(--ink)"
+      mdc-text-field-label-ink-color: "var(--ink-dim)"
+      mdc-text-field-idle-line-color: "var(--hairline)"
+      mdc-text-field-hover-line-color: "var(--accent)"
+      mdc-text-field-disabled-fill-color: "var(--surface-1)"
+      mdc-text-field-disabled-ink-color: "rgba(220, 233, 239, 0.34)"
+      mdc-text-field-disabled-line-color: "rgba(220, 233, 239, 0.16)"
+      mdc-select-fill-color: "var(--surface-2)"
+      mdc-select-ink-color: "var(--ink)"
+      mdc-select-label-ink-color: "var(--ink-dim)"
+      mdc-select-idle-line-color: "var(--hairline)"
+      mdc-select-hover-line-color: "var(--accent)"
+      mdc-select-dropdown-icon-color: "var(--ink-dim)"
+      mdc-select-disabled-fill-color: "var(--surface-1)"
+      mdc-select-disabled-ink-color: "rgba(220, 233, 239, 0.34)"
+      mdc-menu-surface-background: "var(--surface-1)"
+      mdc-list-item-ink-color: "var(--ink)"
+      mdc-list-item-graphic-ink-color: "var(--ink-dim)"
+      input-fill-color: "var(--surface-2)"
+      input-ink-color: "var(--ink)"
+      input-label-ink-color: "var(--ink-dim)"
+      input-idle-line-color: "var(--hairline)"
+      input-hover-line-color: "var(--accent)"
+      input-dropdown-icon-color: "var(--ink-dim)"
+      input-disabled-fill-color: "var(--surface-1)"
+      input-disabled-ink-color: "rgba(220, 233, 239, 0.34)"
+      input-disabled-line-color: "rgba(220, 233, 239, 0.16)"
+
+      # ---------- code editor ----------
+      code-editor-background-color: "var(--surface-1)"
+      codemirror-background: "var(--surface-1)"
+
+      # ---- added coverage (177 variables) ----
+      ha-color-primary-05: "#1a0e04"
+      ha-color-primary-10: "#33200b"
+      ha-color-primary-20: "#5e3a14"
+      ha-color-primary-30: "#8e561d"
+      ha-color-primary-40: "#c06f28"
+      ha-color-primary-50: "#e08640"
+      ha-color-primary-60: "#e99a5c"
+      ha-color-primary-70: "#f0b07f"
+      ha-color-primary-80: "#f6c8a4"
+      ha-color-primary-90: "#fbe1cb"
+      ha-color-primary-95: "#fdf0e6"
+      ha-color-neutral-05: "#04090d"
+      ha-color-neutral-10: "#0a141b"
+      ha-color-neutral-20: "#112430"
+      ha-color-neutral-30: "#1a3544"
+      ha-color-neutral-40: "#26495c"
+      ha-color-neutral-50: "#3a6278"
+      ha-color-neutral-60: "#587f95"
+      ha-color-neutral-70: "#82a3b6"
+      ha-color-neutral-80: "#adc4d1"
+      ha-color-neutral-90: "#d3e2ea"
+      ha-color-neutral-95: "#e9f1f5"
+      clear-background-color: "#061019"
+      text-light-primary-color: "var(--ink)"
+      outline-color: "var(--hairline)"
+      scrollbar-thumb-color: "#1A3B4D"
+      ha-card-header-color: "var(--ink)"
+      ha-section-title-color: "var(--ink)"
+      ha-heading-card-title-color: "var(--ink)"
+      ha-heading-card-subtitle-color: "var(--ink-dim)"
+      app-header-edit-background-color: "var(--surface-3)"
+      app-header-edit-text-color: "var(--ink)"
+      sidebar-menu-button-text-color: "var(--ink)"
+      sidebar-menu-button-background-color: "transparent"
+      sidebar-selected-background-color: "var(--accent-soft)"
+      sidebar-border-color: "var(--hairline)"
+      state-inactive-color: "rgba(220, 233, 239, 0.46)"
+      state-unavailable-color: "rgba(220, 233, 239, 0.22)"
+      state-icon-unavailable-color: "rgba(220, 233, 239, 0.22)"
+      state-on-color: "var(--accent)"
+      state-off-color: "rgba(220, 233, 239, 0.46)"
+      state-light-inactive-color: "rgba(220, 233, 239, 0.46)"
+      state-lock-jammed-color: "#ff6b5e"
+      state-climate-off-color: "rgba(220, 233, 239, 0.46)"
+      state-climate-heat_cool-color: "#5ec9c0"
+      state-update-active-color: "#f0b429"
+      state-person-home-color: "#5ec9a0"
+      state-device_tracker-home-color: "#5ec9a0"
+      state-fan-inactive-color: "rgba(220, 233, 239, 0.46)"
+      red-color: "#ff6b5e"
+      pink-color: "#d98aa8"
+      purple-color: "#a99bd0"
+      deep-purple-color: "#7a72b8"
+      indigo-color: "#7f9bd6"
+      blue-color: "#6fb4d8"
+      light-blue-color: "#9ccfe8"
+      cyan-color: "#5ec9d8"
+      teal-color: "#4fc0b0"
+      green-color: "#5ec9a0"
+      light-green-color: "#8fd9a0"
+      lime-color: "#c4d86a"
+      yellow-color: "#f0c85a"
+      amber-color: "#f0b429"
+      orange-color: "var(--accent)"
+      deep-orange-color: "#d9622a"
+      brown-color: "#8a6a4a"
+      light-grey-color: "var(--ink-dim)"
+      grey-color: "rgba(220, 233, 239, 0.46)"
+      dark-grey-color: "var(--surface-3)"
+      blue-grey-color: "rgba(220, 233, 239, 0.46)"
+      disabled-color: "rgba(220, 233, 239, 0.22)"
+      slider-secondary-color: "rgba(224, 134, 64, 0.30)"
+      slider-bar-color: "rgba(224, 134, 64, 0.30)"
+      paper-slider-knob-color: "var(--accent)"
+      paper-slider-active-color: "var(--accent)"
+      paper-slider-container-color: "var(--surface-2)"
+      control-slider-color: "var(--accent)"
+      control-slider-background: "var(--surface-2)"
+      control-slider-background-opacity: "1"
+      control-select-color: "var(--accent)"
+      control-select-background: "var(--surface-2)"
+      control-select-background-opacity: "1"
+      control-button-background-color: "var(--surface-2)"
+      control-button-icon-color: "var(--ink-dim)"
+      control-button-focused-icon-color: "var(--ink)"
+      mdc-ripple-color: "var(--accent)"
+      mdc-checkbox-unchecked-color: "var(--ink-dim)"
+      mdc-radio-unchecked-color: "var(--ink-dim)"
+      mdc-button-outline-color: "var(--hairline)"
+      wa-form-control-background-color: "var(--surface-2)"
+      wa-form-control-border-color: "var(--hairline)"
+      wa-form-control-value-color: "var(--ink)"
+      wa-form-control-placeholder-color: "var(--ink-dim)"
+      wa-focus-ring-color: "var(--accent)"
+      md-menu-container-color: "var(--surface-1)"
+      md-list-container-color: "var(--surface-1)"
+      md-list-item-label-text-color: "var(--ink)"
+      md-list-item-supporting-text-color: "var(--ink-dim)"
+      more-info-header-background: "var(--surface-2)"
+      paper-dialog-background-color: "var(--surface-1)"
+      ha-badge-background-color: "var(--surface-1)"
+      ha-badge-border-color: "var(--hairline)"
+      ha-assist-chip-filled-container-color: "var(--surface-3)"
+      chip-background-color: "var(--surface-3)"
+      label-badge-background-color: "var(--surface-1)"
+      label-badge-text-color: "var(--ink)"
+      label-badge-red: "#ff6b5e"
+      label-badge-blue: "#6fb4d8"
+      label-badge-green: "#5ec9a0"
+      label-badge-yellow: "#f0b429"
+      label-badge-grey: "rgba(220, 233, 239, 0.46)"
+      table-header-background-color: "var(--surface-2)"
+      table-row-background-color: "var(--surface-1)"
+      table-row-alternative-background-color: "var(--surface-2)"
+      data-table-background-color: "var(--surface-1)"
+      codemirror-property: "var(--accent-bright)"
+      codemirror-keyword: "var(--accent)"
+      codemirror-string: "var(--ink)"
+      codemirror-number: "#6fb4d8"
+      codemirror-comment: "rgba(220, 233, 239, 0.46)"
+      history-unknown-color: "var(--surface-2)"
+      history-unavailable-color: "var(--surface-2)"
+      energy-grid-consumption-color: "var(--accent)"
+      energy-grid-return-color: "#5ec9a0"
+      energy-solar-color: "#f0b429"
+      energy-battery-in-color: "#6fb4d8"
+      energy-battery-out-color: "#6fb4d8"
+      energy-gas-color: "var(--accent)"
+      energy-water-color: "#6fb4d8"
+      energy-non-fossil-color: "#5ec9a0"
+      gauge-color-green: "#5ec9a0"
+      graph-color-1: "#E08640"
+      graph-color-2: "#6fb4d8"
+      graph-color-3: "#5ec9a0"
+      graph-color-4: "#F09A4E"
+      graph-color-5: "#a99bd0"
+      graph-color-6: "#DCE9EF"
+      graph-color-7: "#4fc0b0"
+      graph-color-8: "#d98aa8"
+      state-active-color: "var(--accent)"
+      state-light-active-color: "var(--accent-bright)"
+      state-switch-active-color: "var(--accent)"
+      state-input_boolean-active-color: "var(--accent)"
+      state-fan-active-color: "#5ec9c0"
+      state-media_player-active-color: "var(--accent)"
+      state-cover-active-color: "#6fb4d8"
+      state-lock-locked-color: "#5ec9a0"
+      state-lock-unlocked-color: "var(--accent)"
+      state-binary_sensor-active-color: "var(--accent-bright)"
+      state-climate-heat-color: "var(--accent)"
+      state-climate-cool-color: "#7fc4e0"
+      state-climate-heat-cool-color: "#5ec9c0"
+      state-climate-auto-color: "#5ec9c0"
+      state-climate-fan_only-color: "#9ccfe8"
+      state-climate-dry-color: "#f0b429"
+      success-color: "#5ec9a0"
+      warning-color: "#f0b429"
+      error-color: "#ff6b5e"
+      info-color: "#7fc4e0"
+      ha-color-form-background: "var(--surface-2)"
+      ha-color-form-background-hover: "var(--surface-3)"
+      ha-color-form-background-disabled: "var(--surface-1)"
+      ha-color-text-primary: "var(--ink)"
+      ha-color-text-secondary: "var(--ink-dim)"
+      ha-color-text-disabled: "rgba(220, 233, 239, 0.34)"
+      ha-color-text-link: "var(--accent-bright)"
+      ha-color-border-neutral-quiet: "rgba(148, 192, 216, 0.16)"
+      ha-color-border-neutral-normal: "rgba(148, 192, 216, 0.30)"
+      ha-color-border-neutral-loud: "rgba(148, 192, 216, 0.55)"
+      ha-color-fill-neutral-quiet-resting: "var(--surface-2)"
+      ha-color-fill-neutral-quiet-hover: "var(--surface-3)"
+      ha-color-fill-neutral-quiet-active: "var(--surface-1)"
+      ha-color-surface-default: "var(--surface-1)"
+      ha-color-on-surface-default: "var(--ink)"
+      app-header-selection-bar-color: "var(--accent)"
+      markdown-code-background-color: "var(--surface-1)"
+      dialog-backdrop-filter: "none"

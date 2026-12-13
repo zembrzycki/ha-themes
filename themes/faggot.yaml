@@ -1,0 +1,471 @@
+# =====================================================================
+#  FAGGOT - Home Assistant theme (v1)
+#  File: /config/themes/faggot.yaml
+#  Look: black leather/rubber panels over a huge neon XXX (the Amsterdam
+#        coat of arms' three crosses, in rainbow-flag tube light) and a canal-house
+#        skyline with lit windows. Hanky-code accents.
+#  Safety: locked/closed stay green, unlocked/open/alarm stay red-orange.
+#  Knobs: dr-sign-display ("none" hides stickers), dr-blueprint-line (floor plan).
+#  Needs card-mod. After saving: frontend.reload_themes + hard refresh.
+# =====================================================================
+Faggot:
+  modes:
+    dark: &af
+      dr-tilt: "0"
+      dr-shiver: "17s"
+      dr-sign-display: "block"
+      dr-font: "\"Helvetica Neue\", \"Arial Narrow\", Arial, sans-serif"
+      dr-font-head: "Impact, \"Arial Narrow Bold\", \"Arial Black\", sans-serif"
+      dr-blueprint-line: "linear-gradient(90deg, #e40303 16.6%, #ff8c00 0 33.3%, #ffed00 0 50%, #008026 0 66.6%, #004dff 0 83.3%, #750787 0)"
+      dr-plate: "linear-gradient(160deg, #1d0e14 0%, #0e0709 100%)"
+      dr-background: "url(\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20800%201200%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27rb%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270.00%27%20stop-color%3D%27%23e40303%27%2F%3E%3Cstop%20offset%3D%270.20%27%20stop-color%3D%27%23ff8c00%27%2F%3E%3Cstop%20offset%3D%270.40%27%20stop-color%3D%27%23ffed00%27%2F%3E%3Cstop%20offset%3D%270.60%27%20stop-color%3D%27%23008026%27%2F%3E%3Cstop%20offset%3D%270.80%27%20stop-color%3D%27%23004dff%27%2F%3E%3Cstop%20offset%3D%271.00%27%20stop-color%3D%27%23750787%27%2F%3E%3C%2FlinearGradient%3E%0A%3Cfilter%20id%3D%27b%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%2714%27%2F%3E%3C%2Ffilter%3E%0A%3Cfilter%20id%3D%27b2%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%276%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20opacity%3D%270.22%27%20filter%3D%27url%28%23b%29%27%3E%3Cpath%20transform%3D%27translate%28400%20290%29%20scale%281.45%29%27%20d%3D%27M-90%2C-90%20L90%2C90%20M90%2C-90%20L-90%2C90%27%20stroke%3D%27%23ff2a4d%27%20stroke-width%3D%2746%27%20fill%3D%27none%27%2F%3E%3Cpath%20transform%3D%27translate%28400%20620%29%20scale%281.45%29%27%20d%3D%27M-90%2C-90%20L90%2C90%20M90%2C-90%20L-90%2C90%27%20stroke%3D%27%23ff2a4d%27%20stroke-width%3D%2746%27%20fill%3D%27none%27%2F%3E%3Cpath%20transform%3D%27translate%28400%20950%29%20scale%281.45%29%27%20d%3D%27M-90%2C-90%20L90%2C90%20M90%2C-90%20L-90%2C90%27%20stroke%3D%27%23ff2a4d%27%20stroke-width%3D%2746%27%20fill%3D%27none%27%2F%3E%3C%2Fg%3E%0A%3Cg%20opacity%3D%270.62%27%3E%3Cpath%20transform%3D%27translate%28400%20290%29%20scale%281.45%29%27%20d%3D%27M-90%2C-90%20L90%2C90%20M90%2C-90%20L-90%2C90%27%20stroke%3D%27url%28%23rb%29%27%20stroke-width%3D%2734%27%20fill%3D%27none%27%2F%3E%3Cpath%20transform%3D%27translate%28400%20620%29%20scale%281.45%29%27%20d%3D%27M-90%2C-90%20L90%2C90%20M90%2C-90%20L-90%2C90%27%20stroke%3D%27url%28%23rb%29%27%20stroke-width%3D%2734%27%20fill%3D%27none%27%2F%3E%3Cpath%20transform%3D%27translate%28400%20950%29%20scale%281.45%29%27%20d%3D%27M-90%2C-90%20L90%2C90%20M90%2C-90%20L-90%2C90%27%20stroke%3D%27url%28%23rb%29%27%20stroke-width%3D%2734%27%20fill%3D%27none%27%2F%3E%3C%2Fg%3E%0A%3Cg%20opacity%3D%270.55%27%20filter%3D%27url%28%23b2%29%27%3E%3Cpath%20transform%3D%27translate%28400%20290%29%20scale%281.45%29%27%20d%3D%27M-90%2C-90%20L90%2C90%20M90%2C-90%20L-90%2C90%27%20stroke%3D%27%23ffb3c0%27%20stroke-width%3D%273%27%20fill%3D%27none%27%2F%3E%3Cpath%20transform%3D%27translate%28400%20620%29%20scale%281.45%29%27%20d%3D%27M-90%2C-90%20L90%2C90%20M90%2C-90%20L-90%2C90%27%20stroke%3D%27%23ffb3c0%27%20stroke-width%3D%273%27%20fill%3D%27none%27%2F%3E%3Cpath%20transform%3D%27translate%28400%20950%29%20scale%281.45%29%27%20d%3D%27M-90%2C-90%20L90%2C90%20M90%2C-90%20L-90%2C90%27%20stroke%3D%27%23ffb3c0%27%20stroke-width%3D%273%27%20fill%3D%27none%27%2F%3E%3C%2Fg%3E%0A%3Cg%20opacity%3D%270.9%27%3E%3Cpath%20d%3D%27M-10%2C1200%20L-10%2C1046%20L3%2C1046%20L3%2C1028%20L16%2C1028%20L16%2C1010%20L29%2C1010%20L29%2C992%20L41%2C992%20L41%2C1010%20L54%2C1010%20L54%2C1028%20L67%2C1028%20L67%2C1046%20L80%2C1046%20L80%2C1200%20Z%27%20fill%3D%27%23080305%27%2F%3E%3Crect%20x%3D%2710%27%20y%3D%271072%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%2742%27%20y%3D%271072%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%23ffed00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%2710%27%20y%3D%271118%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%23ffed00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%2742%27%20y%3D%271118%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%23ffed00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%2710%27%20y%3D%271164%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%23ff2a4d%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%2742%27%20y%3D%271164%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Cpath%20d%3D%27M84%2C1200%20L84%2C1023%20L95%2C1023%20L95%2C1005%20L105%2C1005%20L105%2C987%20L116%2C987%20L116%2C969%20L126%2C969%20L126%2C987%20L137%2C987%20L137%2C1005%20L147%2C1005%20L147%2C1023%20L158%2C1023%20L158%2C1200%20Z%27%20fill%3D%27%23080305%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%271049%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%23ff8c00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27127%27%20y%3D%271049%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%23ffed00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%271095%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%23ff2a4d%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27127%27%20y%3D%271095%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%271141%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27127%27%20y%3D%271141%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%23ffed00%27%20fill-opacity%3D%270.85%27%2F%3E%3Cpath%20d%3D%27M162%2C1200%20L162%2C1072%20L176%2C1072%20L176%2C1054%20L189%2C1054%20L189%2C1036%20L203%2C1036%20L203%2C1018%20L216%2C1018%20L216%2C1036%20L230%2C1036%20L230%2C1054%20L243%2C1054%20L243%2C1072%20L257%2C1072%20L257%2C1200%20Z%27%20fill%3D%27%23080305%27%2F%3E%3Crect%20x%3D%27183%27%20y%3D%271098%27%20width%3D%2719%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27217%27%20y%3D%271098%27%20width%3D%2719%27%20height%3D%2726%27%20fill%3D%27%23ff2a4d%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27183%27%20y%3D%271144%27%20width%3D%2719%27%20height%3D%2726%27%20fill%3D%27%23ff2a4d%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27217%27%20y%3D%271144%27%20width%3D%2719%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Cpath%20d%3D%27M261%2C1200%20L261%2C1006%20L276%2C1006%20L276%2C988%20L291%2C988%20L291%2C970%20L306%2C970%20L306%2C952%20L322%2C952%20L322%2C970%20L337%2C970%20L337%2C988%20L352%2C988%20L352%2C1006%20L367%2C1006%20L367%2C1200%20Z%27%20fill%3D%27%23080305%27%2F%3E%3Crect%20x%3D%27284%27%20y%3D%271032%27%20width%3D%2721%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27322%27%20y%3D%271032%27%20width%3D%2721%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27284%27%20y%3D%271078%27%20width%3D%2721%27%20height%3D%2726%27%20fill%3D%27%23ffed00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27322%27%20y%3D%271078%27%20width%3D%2721%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27284%27%20y%3D%271124%27%20width%3D%2721%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27322%27%20y%3D%271124%27%20width%3D%2721%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27284%27%20y%3D%271170%27%20width%3D%2721%27%20height%3D%2726%27%20fill%3D%27%23ff2a4d%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27322%27%20y%3D%271170%27%20width%3D%2721%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Cpath%20d%3D%27M371%2C1200%20L371%2C975%20L385%2C975%20L385%2C957%20L400%2C957%20L400%2C939%20L414%2C939%20L414%2C921%20L429%2C921%20L429%2C939%20L443%2C939%20L443%2C957%20L458%2C957%20L458%2C975%20L472%2C975%20L472%2C1200%20Z%27%20fill%3D%27%23080305%27%2F%3E%3Crect%20x%3D%27393%27%20y%3D%271001%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27430%27%20y%3D%271001%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27393%27%20y%3D%271047%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27430%27%20y%3D%271047%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27393%27%20y%3D%271093%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%23ff2a4d%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27430%27%20y%3D%271093%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27393%27%20y%3D%271139%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%23ffed00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27430%27%20y%3D%271139%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%23ff8c00%27%20fill-opacity%3D%270.85%27%2F%3E%3Cpath%20d%3D%27M476%2C1200%20L476%2C970%20L489%2C970%20L489%2C952%20L502%2C952%20L502%2C934%20L515%2C934%20L515%2C916%20L528%2C916%20L528%2C934%20L541%2C934%20L541%2C952%20L554%2C952%20L554%2C970%20L567%2C970%20L567%2C1200%20Z%27%20fill%3D%27%23080305%27%2F%3E%3Crect%20x%3D%27496%27%20y%3D%27996%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%23ff2a4d%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27529%27%20y%3D%27996%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%23ff8c00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27496%27%20y%3D%271042%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%23ff8c00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27529%27%20y%3D%271042%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%23ff8c00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27496%27%20y%3D%271088%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27529%27%20y%3D%271088%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27496%27%20y%3D%271134%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%23ffed00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27529%27%20y%3D%271134%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Cpath%20d%3D%27M571%2C1200%20L571%2C997%20L584%2C997%20L584%2C979%20L597%2C979%20L597%2C961%20L610%2C961%20L610%2C943%20L622%2C943%20L622%2C961%20L635%2C961%20L635%2C979%20L648%2C979%20L648%2C997%20L661%2C997%20L661%2C1200%20Z%27%20fill%3D%27%23080305%27%2F%3E%3Crect%20x%3D%27591%27%20y%3D%271023%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27623%27%20y%3D%271023%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27591%27%20y%3D%271069%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27623%27%20y%3D%271069%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27591%27%20y%3D%271115%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27623%27%20y%3D%271115%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27591%27%20y%3D%271161%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27623%27%20y%3D%271161%27%20width%3D%2718%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Cpath%20d%3D%27M665%2C1200%20L665%2C1005%20L675%2C1005%20L675%2C987%20L686%2C987%20L686%2C969%20L696%2C969%20L696%2C951%20L707%2C951%20L707%2C969%20L717%2C969%20L717%2C987%20L728%2C987%20L728%2C1005%20L738%2C1005%20L738%2C1200%20Z%27%20fill%3D%27%23080305%27%2F%3E%3Crect%20x%3D%27681%27%20y%3D%271031%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27707%27%20y%3D%271031%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27681%27%20y%3D%271077%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27707%27%20y%3D%271077%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%23ff8c00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27681%27%20y%3D%271123%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27707%27%20y%3D%271123%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%23ff8c00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27681%27%20y%3D%271169%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27707%27%20y%3D%271169%27%20width%3D%2715%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Cpath%20d%3D%27M742%2C1200%20L742%2C1069%20L756%2C1069%20L756%2C1051%20L771%2C1051%20L771%2C1033%20L785%2C1033%20L785%2C1015%20L800%2C1015%20L800%2C1033%20L814%2C1033%20L814%2C1051%20L829%2C1051%20L829%2C1069%20L843%2C1069%20L843%2C1200%20Z%27%20fill%3D%27%23080305%27%2F%3E%3Crect%20x%3D%27764%27%20y%3D%271095%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%23ff8c00%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27801%27%20y%3D%271095%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%23ff2a4d%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%27764%27%20y%3D%271141%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%27801%27%20y%3D%271141%27%20width%3D%2720%27%20height%3D%2726%27%20fill%3D%27%231a0b11%27%20fill-opacity%3D%270.9%27%2F%3E%3C%2Fg%3E%0A%3Crect%20x%3D%270%27%20y%3D%271196%27%20width%3D%27800%27%20height%3D%274%27%20fill%3D%27url%28%23rb%29%27%20opacity%3D%270.0%27%2F%3E%0A%3C%2Fsvg%3E\") center / cover no-repeat fixed, radial-gradient(ellipse 70% 35% at 50% 108%, rgba(255,42,77,0.30) 0%, transparent 100%), linear-gradient(180deg, #14090d 0%, #080406 100%) fixed"
+      primary-color: "#ff2a4d"
+      accent-color: "#ffd21f"
+      accent: "#ff2a4d"
+      dark-primary-color: "#b82e9a"
+      light-primary-color: "#ffa8e8"
+      primary-text-color: "#fff1f3"
+      secondary-text-color: "#d9b3bc"
+      text-primary-color: "#2a0a22"
+      disabled-text-color: "#6d5f94"
+      divider-color: "rgba(253, 246, 255, 0.18)"
+      primary-background-color: "#0b0608"
+      secondary-background-color: "#1d1538"
+      error-color: "#ff4d5e"
+      warning-color: "#ffd21f"
+      success-color: "#ffd21f"
+      info-color: "#2f8cff"
+      ha-font-family-body: "\"Helvetica Neue\", \"Arial Narrow\", Arial, sans-serif"
+      primary-font-family: "\"Helvetica Neue\", \"Arial Narrow\", Arial, sans-serif"
+      paper-font-common-base_-_font-family: "\"Helvetica Neue\", \"Arial Narrow\", Arial, sans-serif"
+      paper-font-body1_-_font-family: "\"Helvetica Neue\", \"Arial Narrow\", Arial, sans-serif"
+      lovelace-background: "var(--dr-background)"
+      background-image: "var(--dr-background)"
+      ha-card-background: "linear-gradient(160deg, rgba(29,14,20,0.88) 0%, rgba(14,7,9,0.92) 100%)"
+      card-background-color: "#1d1538"
+      ha-card-border-radius: "14px"
+      ha-card-border-width: "1px"
+      ha-card-border-color: "rgba(255, 42, 77, 0.55)"
+      ha-card-box-shadow: "0 8px 18px rgba(0, 0, 0, 0.6)"
+      ha-card-header-color: "#fff1f3"
+      ha-card-header-font-size: "16px"
+      ha-card-header-font-family: "Impact, \"Arial Narrow Bold\", \"Arial Black\", sans-serif"
+      ha-heading-card-title-color: "#fff1f3"
+      ha-heading-card-title-font-size: "16px"
+      ha-heading-card-title-font-weight: "700"
+      ha-heading-card-subtitle-color: "#d9b3bc"
+      mdc-theme-surface: "#1d1538"
+      ha-dialog-surface-background: "#1d1538"
+      ha-dialog-border-radius: "16px"
+      mdc-theme-primary: "#ff2a4d"
+      mdc-theme-on-primary: "#2a0a22"
+      mdc-theme-text-primary-on-background: "#fff1f3"
+      app-header-background-color: "#120c26"
+      app-header-text-color: "#fff1f3"
+      app-header-selection-bar-color: "#ff2a4d"
+      app-header-edit-background-color: "#521345"
+      sidebar-background-color: "#0f0a22"
+      sidebar-text-color: "#d9b3bc"
+      sidebar-icon-color: "#8678b0"
+      sidebar-selected-text-color: "#ffffff"
+      sidebar-selected-icon-color: "#ff2a4d"
+      sidebar-selected-background-color: "rgba(255, 106, 213, 0.30)"
+      sidebar-menu-button-text-color: "#fff1f3"
+      input-fill-color: "rgba(255, 255, 255, 0.07)"
+      mdc-text-field-fill-color: "rgba(255, 255, 255, 0.07)"
+      input-ink-color: "#fff1f3"
+      input-label-ink-color: "#d9b3bc"
+      code-editor-background-color: "#0f0a22"
+      switch-checked-color: "#ff2a4d"
+      switch-checked-button-color: "#f4ffd0"
+      switch-checked-track-color: "#8a1022"
+      switch-unchecked-button-color: "#aea3cb"
+      switch-unchecked-track-color: "#271c4b"
+      slider-color: "#ff2a4d"
+      slider-track-color: "rgba(253, 246, 255, 0.22)"
+      state-icon-color: "#d9b3bc"
+      state-active-color: "#ff2a4d"
+      state-inactive-color: "#8678b0"
+      state-unavailable-color: "#53467a"
+      state-light-active-color: "#ff2a4d"
+      state-switch-active-color: "#ff2a4d"
+      state-input_boolean-active-color: "#ffd21f"
+      state-fan-active-color: "#c9863f"
+      state-media_player-active-color: "#a14dff"
+      state-lock-locked-color: "#ffd21f"
+      state-lock-unlocked-color: "#ff4d5e"
+      state-lock-jammed-color: "#ff4d5e"
+      state-lock-open-color: "#ff4d5e"
+      state-lock-opening-color: "#ff7a1a"
+      state-lock-unlocking-color: "#ff7a1a"
+      state-lock-locking-color: "#ff7a1a"
+      state-cover-open-color: "#ff7a1a"
+      state-cover-closed-color: "#ffd21f"
+      state-cover-opening-color: "#ffd21f"
+      state-cover-closing-color: "#ffd21f"
+      state-binary_sensor-door-on-color: "#ff4d5e"
+      state-binary_sensor-door-off-color: "#ffd21f"
+      state-binary_sensor-window-on-color: "#ff4d5e"
+      state-binary_sensor-window-off-color: "#ffd21f"
+      state-binary_sensor-motion-on-color: "#ffd21f"
+      state-binary_sensor-occupancy-on-color: "#ffd21f"
+      state-alarm_control_panel-disarmed-color: "#ffd21f"
+      state-alarm_control_panel-armed_home-color: "#2f8cff"
+      state-alarm_control_panel-armed_away-color: "#2f8cff"
+      state-alarm_control_panel-armed_night-color: "#2f8cff"
+      state-alarm_control_panel-arming-color: "#ff7a1a"
+      state-alarm_control_panel-pending-color: "#ff7a1a"
+      state-alarm_control_panel-triggered-color: "#ff4d5e"
+      state-person-home-color: "#ffd21f"
+      state-person-not_home-color: "#8678b0"
+      state-device_tracker-home-color: "#ffd21f"
+      state-climate-heat-color: "#4da3ff"
+      state-climate-cool-color: "#ff7a1a"
+      state-climate-auto-color: "#ffd21f"
+      state-climate-heat_cool-color: "#a14dff"
+      state-climate-fan_only-color: "#2f8cff"
+      state-climate-dry-color: "#ffd21f"
+      state-climate-idle-color: "#8678b0"
+      state-sun-above_horizon-color: "#ffd21f"
+      state-sun-below_horizon-color: "#a14dff"
+      ha-color-fill-primary-quiet-resting: "color-mix(in srgb, #ff2a4d 35%, transparent)"
+      ha-color-fill-primary-quiet-hover: "color-mix(in srgb, #ff2a4d 48%, transparent)"
+      ha-color-fill-primary-quiet-active: "color-mix(in srgb, #ff2a4d 35%, transparent)"
+      ha-color-fill-primary-normal-resting: "color-mix(in srgb, #ff2a4d 48%, transparent)"
+      ha-color-fill-primary-normal-hover: "color-mix(in srgb, #ff2a4d 60%, transparent)"
+      ha-color-fill-primary-normal-active: "color-mix(in srgb, #ff2a4d 48%, transparent)"
+      ha-color-on-primary-quiet: "#ffffff"
+      ha-color-on-primary-normal: "#ffffff"
+      ha-color-border-primary-quiet: "color-mix(in srgb, #ff2a4d 55%, transparent)"
+      ha-color-border-primary-normal: "color-mix(in srgb, #ff2a4d 75%, transparent)"
+      ha-color-fill-neutral-quiet-resting: "color-mix(in srgb, #ffffff 4%, transparent)"
+      ha-color-fill-neutral-quiet-hover: "color-mix(in srgb, #ffffff 10%, transparent)"
+      ha-color-fill-neutral-quiet-active: "color-mix(in srgb, #ffffff 7%, transparent)"
+      ha-color-fill-neutral-normal-resting: "color-mix(in srgb, #ffffff 10%, transparent)"
+      ha-color-fill-neutral-normal-hover: "color-mix(in srgb, #ffffff 16%, transparent)"
+      ha-color-fill-neutral-normal-active: "color-mix(in srgb, #ffffff 12%, transparent)"
+      ha-color-on-neutral-quiet: "#d9b3bc"
+      ha-color-on-neutral-normal: "#d9b3bc"
+      ha-color-border-neutral-quiet: "color-mix(in srgb, #ffffff 14%, transparent)"
+      ha-color-border-neutral-normal: "color-mix(in srgb, #ffffff 28%, transparent)"
+      ha-color-surface-default: "#1d1538"
+      ha-color-surface-low: "#0b0608"
+      ha-color-on-surface-default: "#fff1f3"
+      ha-color-text-primary: "#fff1f3"
+      ha-color-text-secondary: "#d9b3bc"
+      ha-color-text-link: "#ffa8e8"
+      ha-color-form-background: "rgba(255, 255, 255, 0.07)"
+      ha-color-form-background-hover: "rgba(255, 255, 255, 0.11)"
+      ha-color-form-background-disabled: "rgba(255, 255, 255, 0.03)"
+      ha-color-text-disabled: "#6d5f94"
+      dialog-backdrop-filter: "none"
+      ha-color-primary-05: "#2a0a22"
+      ha-color-primary-10: "#521345"
+      ha-color-primary-20: "#842070"
+      ha-color-primary-30: "#b82e9a"
+      ha-color-primary-40: "#e04cc0"
+      ha-color-primary-50: "#ff2a4d"
+      ha-color-primary-60: "#ff8be0"
+      ha-color-primary-70: "#ffa8e8"
+      ha-color-primary-80: "#ffc6f0"
+      ha-color-primary-90: "#ffe0f7"
+      ha-color-primary-95: "#fff2fb"
+      ha-color-neutral-05: "#07051a"
+      ha-color-neutral-10: "#0d0a26"
+      ha-color-neutral-20: "#150f2b"
+      ha-color-neutral-30: "#1f1740"
+      ha-color-neutral-40: "#2d2358"
+      ha-color-neutral-50: "#443775"
+      ha-color-neutral-60: "#625591"
+      ha-color-neutral-70: "#8678b0"
+      ha-color-neutral-80: "#aea3cb"
+      ha-color-neutral-90: "#d3cbe4"
+      ha-color-neutral-95: "#ece8f3"
+      clear-background-color: "#0b0608"
+      text-light-primary-color: "#fff1f3"
+      outline-color: "rgba(253, 246, 255, 0.32)"
+      scrollbar-thumb-color: "#443775"
+      ha-section-title-color: "#fff1f3"
+      app-header-edit-text-color: "#fff1f3"
+      sidebar-menu-button-background-color: "transparent"
+      sidebar-border-color: "rgba(253, 246, 255, 0.32)"
+      state-icon-unavailable-color: "#53467a"
+      state-on-color: "#ff2a4d"
+      state-off-color: "#8678b0"
+      state-light-inactive-color: "#8678b0"
+      state-icon-active-color: "#ff2a4d"
+      paper-item-icon-color: "#8678b0"
+      state-climate-off-color: "#8678b0"
+      state-update-active-color: "#ffd21f"
+      state-fan-inactive-color: "#8678b0"
+      red-color: "#ff4d5e"
+      pink-color: "#ff2a4d"
+      purple-color: "#a14dff"
+      deep-purple-color: "#8a63e6"
+      indigo-color: "#6a7dff"
+      blue-color: "#4da3ff"
+      light-blue-color: "#8fc4ff"
+      cyan-color: "#2f8cff"
+      teal-color: "#2fd9b0"
+      green-color: "#ffd21f"
+      light-green-color: "#8dff9c"
+      lime-color: "#ffd21f"
+      yellow-color: "#ffd21f"
+      amber-color: "#ffd21f"
+      orange-color: "#ff7a1a"
+      deep-orange-color: "#ff6a3d"
+      brown-color: "#c9863f"
+      light-grey-color: "#d9b3bc"
+      grey-color: "#8678b0"
+      dark-grey-color: "#33275f"
+      blue-grey-color: "#8678b0"
+      disabled-color: "#53467a"
+      switch-unchecked-color: "#8678b0"
+      slider-secondary-color: "rgba(255, 106, 213, 0.30)"
+      slider-bar-color: "rgba(255, 106, 213, 0.30)"
+      paper-slider-knob-color: "#ff2a4d"
+      paper-slider-active-color: "#ff2a4d"
+      paper-slider-container-color: "#1f1740"
+      control-slider-color: "#ff2a4d"
+      control-slider-background: "#1f1740"
+      control-slider-background-opacity: "1"
+      control-select-color: "#ff2a4d"
+      control-select-background: "#1f1740"
+      control-select-background-opacity: "1"
+      control-button-background-color: "#1f1740"
+      control-button-icon-color: "#d9b3bc"
+      control-button-focused-icon-color: "#fff1f3"
+      mdc-ripple-color: "#ff2a4d"
+      mdc-checkbox-unchecked-color: "#d9b3bc"
+      mdc-radio-unchecked-color: "#d9b3bc"
+      mdc-button-outline-color: "rgba(253, 246, 255, 0.32)"
+      wa-form-control-background-color: "rgba(255, 255, 255, 0.07)"
+      wa-form-control-border-color: "rgba(253, 246, 255, 0.32)"
+      wa-form-control-value-color: "#fff1f3"
+      wa-form-control-placeholder-color: "#d9b3bc"
+      wa-focus-ring-color: "#ff2a4d"
+      md-sys-color-surface: "#1d1538"
+      md-sys-color-surface-dim: "#1d1538"
+      md-sys-color-surface-bright: "#33275f"
+      md-sys-color-surface-container-lowest: "#1d1538"
+      md-sys-color-surface-container-low: "#1d1538"
+      md-sys-color-surface-container: "#271c4b"
+      md-sys-color-surface-container-high: "#271c4b"
+      md-sys-color-surface-container-highest: "#33275f"
+      md-sys-color-surface-variant: "#271c4b"
+      md-sys-color-on-surface: "#fff1f3"
+      md-sys-color-on-surface-variant: "#d9b3bc"
+      md-sys-color-primary: "#ff2a4d"
+      md-sys-color-on-primary: "#2a0a22"
+      md-sys-color-secondary: "#ff2a4d"
+      md-sys-color-on-secondary: "#2a0a22"
+      md-sys-color-primary-container: "rgba(255, 106, 213, 0.35)"
+      md-sys-color-on-primary-container: "#ffa8e8"
+      md-sys-color-secondary-container: "rgba(255, 106, 213, 0.35)"
+      md-sys-color-on-secondary-container: "#ffa8e8"
+      md-sys-color-outline: "rgba(253, 246, 255, 0.32)"
+      md-sys-color-outline-variant: "rgba(253, 246, 255, 0.16)"
+      md-sys-color-background: "#1d1538"
+      md-sys-color-on-background: "#fff1f3"
+      md-menu-container-color: "#1d1538"
+      md-list-container-color: "#1d1538"
+      md-list-item-label-text-color: "#fff1f3"
+      md-list-item-supporting-text-color: "#d9b3bc"
+      mdc-dialog-scrim-color: "rgba(7, 5, 26, 0.84)"
+      more-info-header-background: "#271c4b"
+      paper-dialog-background-color: "#1d1538"
+      ha-badge-background-color: "#1d1538"
+      ha-badge-border-color: "rgba(253, 246, 255, 0.32)"
+      ha-assist-chip-filled-container-color: "#33275f"
+      chip-background-color: "#33275f"
+      label-badge-background-color: "#1d1538"
+      label-badge-text-color: "#fff1f3"
+      label-badge-red: "#ff4d5e"
+      label-badge-blue: "#4da3ff"
+      label-badge-green: "#ffd21f"
+      label-badge-yellow: "#ffd21f"
+      label-badge-grey: "#8678b0"
+      table-header-background-color: "#271c4b"
+      table-row-background-color: "#1d1538"
+      table-row-alternative-background-color: "#271c4b"
+      data-table-background-color: "#1d1538"
+      codemirror-property: "#ffa8e8"
+      codemirror-keyword: "#ff2a4d"
+      codemirror-string: "#fff1f3"
+      codemirror-number: "#4da3ff"
+      codemirror-comment: "#8678b0"
+      history-unknown-color: "#1f1740"
+      history-unavailable-color: "#271c4b"
+      energy-grid-consumption-color: "#2f8cff"
+      energy-grid-return-color: "#ffd21f"
+      energy-solar-color: "#ffd21f"
+      energy-battery-in-color: "#ff2a4d"
+      energy-battery-out-color: "#ff2a4d"
+      energy-gas-color: "#2f8cff"
+      energy-water-color: "#4da3ff"
+      energy-non-fossil-color: "#ffd21f"
+      gauge-color-green: "#ffd21f"
+      graph-color-1: "#ff2a4d"
+      graph-color-2: "#ffd21f"
+      graph-color-3: "#2f8cff"
+      graph-color-4: "#ffd21f"
+      graph-color-5: "#ff7a1a"
+      graph-color-6: "#a14dff"
+      graph-color-7: "#ff4d5e"
+      graph-color-8: "#fff1f3"
+    light: *af
+
+  card-mod-theme: Faggot
+  card-mod-card: |
+    {%- set c = config if config is defined else {} -%}
+    {%- set bp_ty = c.type | default('') -%}
+    {%- set cm = c.card_mod if (c.card_mod is defined and c.card_mod is mapping) else {} -%}
+    {%- set cls = cm.get('class', '') | string -%}
+    {#- Mischief switch: always on, or only on April 1st. Per card, card_mod: {class: sane} opts out. Globally: dr-tilt: "0". -#}
+    {%- set mischief = (false) and ('sane' not in cls) -%}
+    {%- set stickers = ["DARK ROOM: ENTER AT OWN RISK", "NO SHIRT, NO SHOES, NO PROBLEM", "WET FLOOR (YOU KNOW WHY)", "RAW FIRMWARE, NO PROTECTION", "HOURS: LATE. VERY LATE.", "GLORY HOLE OUT OF SERVICE", "TOP, BOTTOM OR HOME ASSISTANT", "LEATHER REQUIRED AFTER MIDNIGHT", "CHECK YOUR POCKETS (HANKY CODE)", "AMSTERDAM, 3 AM", "STAY HYDRATED. YELLOW MEANS YELLOW.", "PUSHING YOUR LIMITS SINCE 2019", "WHAT HAPPENS IN THE DARK ROOM", "LUBE LEVELS: NOMINAL"] -%}
+    {%- set pal = ['#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787'] -%}
+    {#- every number below is derived from the card's own config, so each card is off in its own way and stays put -#}
+    {%- set h = (c | string | length) -%}
+    {%- set ang = (((h * 7) % 13) - 6) * 0.3 -%}
+    {%- set dx = ((h % 5) - 2) -%}
+    {%- set dy = (((h * 3) % 5) - 2) -%}
+    {%- set ns = namespace(outer=false) -%}
+    {%- if c.custom_fields is defined and c.custom_fields is mapping -%}
+    {%- for k, v in c.custom_fields.items() -%}
+    {%- if v is mapping and v.card is defined -%}{%- set ns.outer = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- endif -%}
+    {%- set inner_btn = ('flat' in cls) or ('plate' not in cls and ((bp_ty == 'custom:button-card' and not ns.outer) or bp_ty == 'markdown')) -%}
+    {%- if 'blueprint' in cls and bp_ty == 'picture-elements' and c.image is defined and c.image is string %}
+    {#- Lighting floor plan: hide the image, paint its alpha stencil in highlighter colours, keep icons on top -#}
+    hui-image { opacity: 0; }
+    #root { position: relative; }
+    #root::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--dr-blueprint-line);
+      -webkit-mask: url("{{ c.image }}") center / 100% 100% no-repeat;
+      mask: url("{{ c.image }}") center / 100% 100% no-repeat;
+      pointer-events: none;
+    }
+    hui-state-icon-element, hui-icon-element { --mdc-icon-size: clamp(20px, 6.2vw, 34px) !important; }
+    {%- endif %}
+
+    @keyframes dr-shiver {
+      0%, 93%, 100% { transform: translate(calc(var(--dr-x) * var(--dr-tilt, 1)), calc(var(--dr-y) * var(--dr-tilt, 1))) rotate(calc(var(--dr-a) * var(--dr-tilt, 1))); }
+      94%           { transform: translate(calc(var(--dr-x) * var(--dr-tilt, 1) * -2), calc(var(--dr-y) * var(--dr-tilt, 1))) rotate(calc(var(--dr-a) * var(--dr-tilt, 1) * -2)); }
+      96%           { transform: translate(calc(var(--dr-x) * var(--dr-tilt, 1) * 2), calc(var(--dr-y) * var(--dr-tilt, 1) * -2)) rotate(calc(var(--dr-a) * var(--dr-tilt, 1) * 2.5)); }
+      98%           { transform: translate(calc(var(--dr-x) * var(--dr-tilt, 1)), calc(var(--dr-y) * var(--dr-tilt, 1))) rotate(calc(var(--dr-a) * var(--dr-tilt, 1) * -1)); }
+    }
+
+    {%- if inner_btn %}
+    {#- Buttons inside a panel: no border, no shadow; just a couple of pixels off -#}
+    ha-card {
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      font-family: var(--dr-font);
+    {%- if mischief %}
+      --dr-a: {{ (ang * 0.4) | round(2) }}deg;
+      --dr-x: {{ (dx * 0.6) | round(1) }}px;
+      --dr-y: {{ (dy * 0.6) | round(1) }}px;
+      transform: translate(calc(var(--dr-x) * var(--dr-tilt, 1)), calc(var(--dr-y) * var(--dr-tilt, 1))) rotate(calc(var(--dr-a) * var(--dr-tilt, 1)));
+    {%- endif %}
+    }
+    {%- else %}
+    /* ---------- panels: crooked, each in its own colour ---------- */
+    ha-card {
+      position: relative;
+      overflow: hidden;
+      font-family: var(--dr-font);
+    {%- if mischief %}
+      {%- set k = 0.4 if bp_ty == 'picture-elements' else 1 %}
+      --dr-a: {{ (ang * k) | round(2) }}deg;
+      --dr-x: {{ (dx * k) | round(1) }}px;
+      --dr-y: {{ (dy * k) | round(1) }}px;
+      border: 2px solid {{ pal[h % 6] }} !important;
+      transform: translate(calc(var(--dr-x) * var(--dr-tilt, 1)), calc(var(--dr-y) * var(--dr-tilt, 1))) rotate(calc(var(--dr-a) * var(--dr-tilt, 1)));
+      transition: transform .18s ease;
+      animation: dr-shiver var(--dr-shiver, 17s) steps(1) infinite;
+      animation-delay: -{{ h % 17 }}s;
+    {%- endif %}
+    }
+    {%- if mischief %}
+    /* hover: the card dodges to the other side */
+    ha-card:hover {
+      transform: translate(calc(var(--dr-x) * var(--dr-tilt, 1) * -1), calc(var(--dr-y) * var(--dr-tilt, 1) * -1)) rotate(calc(var(--dr-a) * var(--dr-tilt, 1) * -1.5));
+    }
+    {%- if false %}
+    /* a sticky note with a not-quite-reassuring message */
+    ha-card::after {
+      content: "{{ stickers[(h * 5) % (stickers | length)] }}";
+      display: var(--dr-sign-display, block);
+      position: absolute;
+      {{ 'left: 8px;' if h % 2 == 0 else 'right: 8px;' }} bottom: 6px;
+      padding: 3px 7px;
+      font: 700 10px/1.1 var(--dr-font);
+      color: #fff1f3;
+      background: #e40303;
+      box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.35);
+      transform: rotate({{ 3 if h % 2 == 0 else -3 }}deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+    {%- endif %}
+    {%- endif %}
+    {%- endif %}
+
+    {%- if false %}
+    ha-card::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 7px;
+      background: linear-gradient(180deg, #e40303 16.6%, #ff8c00 0 33.3%, #ffed00 0 50%, #008026 0 66.6%, #004dff 0 83.3%, #750787 0);
+      z-index: 2; pointer-events: none;
+    }
+    {%- endif %}
+    /* ---------- headings: joke fonts, and now and then upside down ---------- */
+    :host(.type-heading) .content:not(.subtitle),
+    :host .card-header {
+      display: inline-block;
+      font-family: var(--dr-font-head);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 700;
+      color: var(--primary-text-color);
+      text-shadow: 2px 2px 0 {{ pal[(h + 2) % 6] }}, 4px 4px 0 rgba(0, 0, 0, 0.45);
+    {%- if mischief and h % 9 == 99 %}
+      transform: rotate(180deg);
+    {%- endif %}
+    }
+    :host(.type-heading) .container:has(.content.title)::after {
+      content: "";
+      order: 1;
+      flex: 1 1 24px;
+      height: 6px;
+      background: linear-gradient(90deg, #e40303 16.6%, #ff8c00 0 33.3%, #ffed00 0 50%, #008026 0 66.6%, #004dff 0 83.3%, #750787 0);
+      border-radius: 3px;
+    }
+    :host(.type-heading) .badges { order: 2; }
+
+    /* ---------- TILE: glow follows the live state colour ---------- */
+    :host(.type-tile) ha-tile-icon {
+      filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tile-color) 70%, transparent));
+    }
+    @keyframes dr-alarm {
+      0%, 100% { box-shadow: 0 0 6px color-mix(in srgb, var(--tile-color) 35%, transparent); }
+      50%      { box-shadow: 0 0 22px color-mix(in srgb, var(--tile-color) 85%, transparent); }
+    }
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="unlocked"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="jammed"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="cover"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="alarm_control_panel"][data-state="triggered"]) {
+      animation: dr-alarm 1.2s ease-in-out infinite;
+    }
+
+    /* ---------- THERMOSTAT + WEATHER ---------- */
+    :host(.type-thermostat) .title { font-family: var(--dr-font-head); text-transform: uppercase; letter-spacing: .08em; }
+    :host(.type-weather-forecast) .temp-attribute .temp { font-family: var(--dr-font-head); text-shadow: 2px 2px 0 #ff6ad5; }

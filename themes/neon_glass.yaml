@@ -1,0 +1,352 @@
+# =====================================================================
+#  NEON GLASS — self-contained Home Assistant theme
+#  File:   /config/themes/neon_glass.yaml
+#  Needs:  card-mod (HACS) — only for the glow / pulse / heading extras.
+#          Without card-mod you still get colours, glass cards, background.
+#  Dashboard changes required: NONE. Select the theme in your profile,
+#  per view, or via frontend.set_theme.
+#  After saving: Developer Tools → Actions → frontend.reload_themes
+#  (card-mod parts sometimes need a browser refresh after reload)
+# =====================================================================
+Neon Glass:
+  # ==================================================================
+  #  Everything lives under modes: dark: — without it HA forces
+  #  dark mode OFF for this theme and menus/pickers/dialogs fall back
+  #  to light-mode tokens (the white "selected" row bug).
+  #  card-mod keys stay at the top level: card-mod only reads them there.
+  # ==================================================================
+  modes:
+    dark:
+      # ------------------------------------------------------------------
+      #  EDIT HERE — palette + knobs. Everything below references these
+      #  via YAML anchors (&name / *name), so change a value once.
+      # ------------------------------------------------------------------
+      ng-cyan:        &cyan     "#3ad7ff"   # primary / active
+      ng-green:       &green    "#2ee6a6"   # secure: locked, closed, home
+      ng-red:         &red      "#ff4d6d"   # alert: open, unlocked, triggered
+      ng-amber:       &amber    "#ffcf3f"   # section headers, setpoints, lights
+      ng-violet:      &violet   "#8a7dff"
+      ng-blue:        &blue     "#4d8dff"   # cooling
+      ng-orange:      &orange   "#ff8a3d"   # heating
+      ng-text:        &text     "#eaf3ff"
+      ng-text-dim:    &textdim  "#8fb3e8"
+      ng-text-mute:   &textmute "#4d6490"   # disabled / unavailable
+      ng-inactive:    &inactive "#5f7fb8"   # off / idle state colour
+      ng-bg-deep:     &bgdeep   "#050b24"
+      ng-bg-raised:   &bgraised "#0a1640"
+      ng-edge:        &edge     "rgba(110, 180, 255, 0.30)"
+      ng-radius:      &radius   "18px"
+      # Glass blur. Set to "none" on weak wall tablets — backdrop-filter is GPU-heavy.
+      ng-blur:        &blur     "blur(10px) saturate(130%)"
+      ng-font:        &font     '"Exo 2", "Rajdhani", "Segoe UI", Roboto, system-ui, sans-serif'
+      # Card fill (flat, safe for every card) + top-lit sheen layered on by card-mod
+      ng-glass:       &glass    "rgba(14, 32, 92, 0.58)"
+      ng-sheen:       &sheen    "linear-gradient(165deg, rgba(70, 130, 255, 0.22) 0%, rgba(40, 80, 200, 0.06) 40%, rgba(0, 0, 0, 0.18) 100%)"
+      ng-card-shadow: &cardshadow "0 12px 30px rgba(0, 6, 30, 0.55), 0 0 16px rgba(58, 160, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 22px rgba(70, 140, 255, 0.10)"
+      # Dashboard background: top glow + blueprint grid + deep blue fade
+      ng-background:  &background >-
+        radial-gradient(ellipse 120% 55% at 50% -8%, rgba(64, 120, 255, 0.45) 0%, transparent 62%),
+        linear-gradient(rgba(110, 170, 255, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, rgba(110, 170, 255, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(180deg, #06102e 0%, #0b1d63 55%, #061444 100%) fixed
+
+      # ------------------------------------------------------------------
+      #  CORE
+      # ------------------------------------------------------------------
+      primary-color: *cyan
+      accent-color: *green
+      dark-primary-color: "#1f9fc4"
+      light-primary-color: "#9beaff"
+      primary-text-color: *text
+      secondary-text-color: *textdim
+      text-primary-color: *bgdeep          # text drawn on primary-colour buttons
+      disabled-text-color: *textmute
+      divider-color: "rgba(120, 170, 255, 0.15)"
+      primary-background-color: *bgdeep
+      secondary-background-color: *bgraised
+      error-color: *red
+      warning-color: *amber
+      success-color: *green
+      info-color: *cyan
+      ha-font-family-body: *font
+      primary-font-family: *font
+      paper-font-common-base_-_font-family: *font
+      paper-font-body1_-_font-family: *font
+
+      # ------------------------------------------------------------------
+      #  BACKGROUND — both names, because your Overview dashboard sets
+      #  background: var(--background-image) and others use lovelace-background
+      # ------------------------------------------------------------------
+      lovelace-background: *background
+      background-image: *background
+
+      # ------------------------------------------------------------------
+      #  CARDS (native — no card-mod needed)
+      # ------------------------------------------------------------------
+      ha-card-background: *glass          # cards: translucent glass
+      card-background-color: *bgraised    # SOLID — menus, dropdowns, popups read this
+      ha-card-border-radius: *radius
+      ha-card-border-width: "1.5px"
+      ha-card-border-color: *edge
+      ha-card-box-shadow: *cardshadow
+      ha-card-backdrop-filter: *blur
+      ha-card-header-color: *amber
+      ha-card-header-font-size: "15px"
+      ha-card-header-font-family: *font
+
+      # Heading cards → amber section labels (CLIMATE / SECURITY look)
+      ha-heading-card-title-color: *amber
+      ha-heading-card-title-font-size: "14px"
+      ha-heading-card-title-font-weight: "800"
+      ha-heading-card-subtitle-color: *textdim
+
+      # ------------------------------------------------------------------
+      #  DIALOGS / MORE-INFO
+      # ------------------------------------------------------------------
+      mdc-theme-surface: *bgraised
+      ha-dialog-surface-background: *bgraised
+      ha-dialog-border-radius: "20px"
+      dialog-backdrop-filter: "blur(6px)"
+      mdc-dialog-scrim-color: "rgba(2, 6, 20, 0.70)"
+      mdc-theme-primary: *cyan
+      mdc-theme-on-primary: *bgdeep
+      mdc-theme-text-primary-on-background: *text
+
+      # ------------------------------------------------------------------
+      #  HEADER / SIDEBAR
+      # ------------------------------------------------------------------
+      app-header-background-color: "rgba(5, 11, 36, 0.82)"
+      app-header-text-color: *text
+      app-header-selection-bar-color: *cyan
+      app-header-edit-background-color: "#0d2a6b"
+      sidebar-background-color: *bgdeep
+      sidebar-text-color: *textdim
+      sidebar-icon-color: "#6f93cc"
+      sidebar-selected-text-color: *cyan
+      sidebar-selected-icon-color: *cyan
+      sidebar-menu-button-text-color: *text
+
+      # ------------------------------------------------------------------
+      #  INPUTS / CONTROLS
+      # ------------------------------------------------------------------
+      input-fill-color: "rgba(255, 255, 255, 0.04)"
+      mdc-text-field-fill-color: "rgba(255, 255, 255, 0.04)"
+      input-ink-color: *text
+      input-label-ink-color: *textdim
+      code-editor-background-color: "#071030"
+      switch-checked-color: *cyan
+      switch-checked-button-color: *cyan
+      switch-checked-track-color: "#1a5a7a"
+      switch-unchecked-button-color: "#8fa6cc"
+      switch-unchecked-track-color: "#1c2a50"
+      slider-color: *cyan
+      slider-track-color: "rgba(110, 170, 255, 0.25)"
+      paper-slider-knob-color: *cyan
+      paper-slider-active-color: *cyan
+      paper-slider-container-color: "rgba(110, 170, 255, 0.25)"
+
+      # ------------------------------------------------------------------
+      #  STATE COLOURS — these drive tile icons, entity rows AND the tile
+      #  glow below (HA resolves --tile-color from these variables).
+      #  Lookup order HA uses: domain-deviceclass-state → domain-state →
+      #  domain-active/inactive → active/inactive.
+      # ------------------------------------------------------------------
+      state-icon-color: *textdim
+      state-active-color: *cyan
+      state-inactive-color: *inactive
+      state-unavailable-color: *textmute
+
+      state-lock-locked-color: *green
+      state-lock-unlocked-color: *red
+      state-lock-jammed-color: *red
+      state-lock-open-color: *red
+      state-lock-opening-color: *amber
+      state-lock-unlocking-color: *amber
+      state-lock-locking-color: *amber
+
+      state-binary_sensor-door-on-color: *red
+      state-binary_sensor-door-off-color: *green
+      state-binary_sensor-window-on-color: *red
+      state-binary_sensor-window-off-color: *green
+      state-binary_sensor-opening-on-color: *red
+      state-binary_sensor-opening-off-color: *green
+      state-binary_sensor-garage_door-on-color: *red
+      state-binary_sensor-garage_door-off-color: *green
+      state-binary_sensor-lock-on-color: *red
+      state-binary_sensor-lock-off-color: *green
+      state-binary_sensor-safety-on-color: *red
+      state-binary_sensor-smoke-on-color: *red
+      state-binary_sensor-moisture-on-color: *red
+      state-binary_sensor-motion-on-color: *amber
+      state-binary_sensor-occupancy-on-color: *amber
+
+      state-cover-open-color: *red
+      state-cover-opening-color: *amber
+      state-cover-closing-color: *amber
+      state-cover-closed-color: *green
+      state-cover-blind-open-color: *cyan
+      state-cover-shade-open-color: *cyan
+      state-cover-curtain-open-color: *cyan
+      state-cover-shutter-open-color: *cyan
+      state-cover-awning-open-color: *cyan
+      state-cover-blind-closed-color: *inactive
+      state-cover-shade-closed-color: *inactive
+      state-cover-curtain-closed-color: *inactive
+      state-cover-shutter-closed-color: *inactive
+      state-cover-awning-closed-color: *inactive
+
+      state-alarm_control_panel-disarmed-color: *cyan
+      state-alarm_control_panel-armed_home-color: *green
+      state-alarm_control_panel-armed_away-color: *green
+      state-alarm_control_panel-armed_night-color: *green
+      state-alarm_control_panel-armed_vacation-color: *green
+      state-alarm_control_panel-armed_custom_bypass-color: *green
+      state-alarm_control_panel-arming-color: *amber
+      state-alarm_control_panel-pending-color: *amber
+      state-alarm_control_panel-triggered-color: *red
+
+      state-person-home-color: *green
+      state-person-not_home-color: *textdim
+      state-person-zone-color: *violet
+      state-device_tracker-home-color: *green
+      state-device_tracker-not_home-color: *textdim
+
+      state-climate-cool-color: *blue
+      state-climate-heat-color: *orange
+      state-climate-heat_cool-color: *violet
+      state-climate-auto-color: *green
+      state-climate-dry-color: *amber
+      state-climate-fan_only-color: *cyan
+
+      state-light-active-color: *amber
+      state-switch-active-color: *cyan
+      state-input_boolean-active-color: *cyan
+      state-fan-active-color: *cyan
+      state-media_player-active-color: *violet
+      state-sun-above_horizon-color: *amber
+      state-sun-below_horizon-color: *violet
+
+      # Native thermostat / history colours
+      state-climate-idle-color: *textdim
+      energy-grid-consumption-color: *blue
+      energy-solar-color: *amber
+
+      # ------------------------------------------------------------------
+      #  MENUS / DROPDOWNS / PICKERS — HA's semantic tokens.
+      #  Selected row = fill-primary-quiet; hover = fill-neutral-quiet.
+      #  Defaults are HA-blue/grey; these keep them on-palette.
+      # ------------------------------------------------------------------
+      ha-color-fill-primary-quiet-resting: "rgba(58, 215, 255, 0.14)"
+      ha-color-fill-primary-quiet-hover: "rgba(58, 215, 255, 0.22)"
+      ha-color-fill-primary-quiet-active: "rgba(58, 215, 255, 0.14)"
+      ha-color-fill-primary-normal-resting: "rgba(58, 215, 255, 0.22)"
+      ha-color-fill-primary-normal-hover: "rgba(58, 215, 255, 0.30)"
+      ha-color-fill-primary-normal-active: "rgba(58, 215, 255, 0.22)"
+      ha-color-on-primary-quiet: *cyan
+      ha-color-on-primary-normal: *text
+      ha-color-border-primary-quiet: "rgba(58, 215, 255, 0.35)"
+      ha-color-fill-neutral-quiet-resting: "rgba(110, 170, 255, 0.06)"
+      ha-color-fill-neutral-quiet-hover: "rgba(110, 170, 255, 0.12)"
+      ha-color-fill-neutral-quiet-active: "rgba(110, 170, 255, 0.08)"
+      ha-color-fill-neutral-normal-resting: "rgba(110, 170, 255, 0.12)"
+      ha-color-fill-neutral-normal-hover: "rgba(110, 170, 255, 0.18)"
+      ha-color-fill-neutral-normal-active: "rgba(110, 170, 255, 0.12)"
+      ha-color-on-neutral-normal: *textdim
+      ha-color-on-neutral-quiet: *textdim
+      ha-color-border-neutral-quiet: "rgba(110, 170, 255, 0.15)"
+      ha-color-border-neutral-normal: "rgba(110, 170, 255, 0.25)"
+      ha-color-surface-default: *bgraised
+      ha-color-surface-low: *bgdeep
+      ha-color-on-surface-default: *text
+      ha-color-text-primary: *text
+      ha-color-text-secondary: *textdim
+      ha-color-text-link: *cyan
+      ha-color-form-background: "rgba(255, 255, 255, 0.04)"
+      ha-color-form-background-hover: "rgba(255, 255, 255, 0.07)"
+
+  # ------------------------------------------------------------------
+  #  CARD-MOD — applies to every card on every dashboard using this
+  #  theme. Scoped with card-mod's automatic :host(.type-<card>) class,
+  #  so nothing is written into dashboard YAML.
+  #  Cards with their own inline styles (e.g. button-card styles:)
+  #  keep them — inline styles beat theme CSS.
+  # ------------------------------------------------------------------
+  card-mod-theme: Neon Glass
+  card-mod-card: |
+    /* Glass sheen. Equal specificity, so any card that sets its own
+       background (heading, stack-in-card children) keeps it. */
+    ha-card {
+      background-image: var(--ng-sheen);
+      font-family: var(--ng-font);
+      transition: box-shadow .35s ease, border-color .35s ease;
+    }
+
+    /* ---------- TILE: border + halo follow live state colour ---------- */
+    :host(.type-tile) ha-card {
+      border-color: color-mix(in srgb, var(--tile-color) 70%, transparent);
+      box-shadow:
+        0 0 18px color-mix(in srgb, var(--tile-color) 55%, transparent),
+        inset 0 0 20px color-mix(in srgb, var(--tile-color) 26%, transparent),
+        0 10px 26px rgba(0, 6, 30, .5);
+    }
+    :host(.type-tile) ha-card:not(.active) {
+      border-color: color-mix(in srgb, var(--tile-color) 45%, transparent);
+    }
+    :host(.type-tile) ha-tile-icon {
+      filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tile-color) 70%, transparent));
+    }
+    /* Alert states pulse — matched on the icon's data-state */
+    @keyframes ng-pulse {
+      0%, 100% { box-shadow: 0 0 10px color-mix(in srgb, var(--tile-color) 45%, transparent),
+                             inset 0 0 12px color-mix(in srgb, var(--tile-color) 22%, transparent); }
+      50%      { box-shadow: 0 0 28px color-mix(in srgb, var(--tile-color) 75%, transparent),
+                             inset 0 0 22px color-mix(in srgb, var(--tile-color) 35%, transparent); }
+    }
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="unlocked"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="jammed"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="cover"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="alarm_control_panel"][data-state="triggered"]) {
+      animation: ng-pulse 2.4s ease-in-out infinite;
+    }
+
+    /* ---------- HEADING: amber caps + fading rule ---------- */
+    :host(.type-heading) .content:not(.subtitle) {
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      text-shadow: 0 0 10px color-mix(in srgb, var(--ng-amber) 45%, transparent);
+    }
+    :host(.type-heading) .container:has(.content.title)::after {
+      content: "";
+      order: 1;
+      flex: 1 1 24px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--ng-edge), transparent);
+    }
+    :host(.type-heading) .badges { order: 2; }
+
+    /* ---------- ENTITIES / any card-header ---------- */
+    :host .card-header {
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 800;
+      text-shadow: 0 0 10px color-mix(in srgb, var(--ng-amber) 40%, transparent);
+    }
+
+    /* ---------- THERMOSTAT: glowing dial ---------- */
+    :host(.type-thermostat) ha-card {
+      border-color: color-mix(in srgb, var(--ng-blue) 55%, transparent);
+    }
+    :host(.type-thermostat) ha-state-control-climate-temperature {
+      filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ng-blue) 60%, transparent));
+    }
+    :host(.type-thermostat) .title {
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-weight: 800;
+    }
+
+    /* ---------- WEATHER: glowing temperature ---------- */
+    :host(.type-weather-forecast) .temp-attribute .temp {
+      text-shadow: 0 0 14px color-mix(in srgb, var(--ng-cyan) 50%, transparent);
+    }

@@ -1,0 +1,531 @@
+# =====================================================================
+#  TASKMASTER CHRISTMAS - self-contained Home Assistant theme  (v4)
+#  File:   /config/themes/taskmaster_christmas.yaml
+#  Look:   an affectionately tacky Christmas - crooked strings of mismatched
+#          lights that flicker and slowly change colour, flocked-snow night,
+#          fake-tree-green plates with tinsel glitter, marker-pen headings,
+#          candy-cane rules, and cardboard one banner hung from the top bar whose
+#          misspelled greeting changes every 15 minutes (hidden under 1000px wide).
+#  Needs:  card-mod (HACS) for the light strings (static in the card background on every card, animated gets them, animated where card-mod reaches), banner, headings and the
+#          Lighting floor-plan recolour. Without it you still get every colour,
+#          the green plates and the snowy background.
+#  Applies in Dark AND Light profile modes (same values in both).
+#  Buttons inside a panel stay flat (no outline). A button-card is a panel only
+#  if a custom field holds a nested card; markdown is flat too.
+#  Per-card override: card_mod: { class: plate } or { class: flat }
+#  Knobs:  xm-sign-display ("none" hides the signs), xm-hue (one cycle of colour drift + a flicker
+#          per cycle; "9999s" freezes it); edit the
+#          greeting list in the build script. Fonts are local stacks, no downloads.
+#  After saving: frontend.reload_themes, then hard-refresh the browser.
+#  Floor plan: picture-elements card with card_mod: { class: blueprint }
+#  (the walls are drawn in mismatched bulb colours).
+# =====================================================================
+Taskmaster Christmas:
+  modes:
+    dark: &xm
+      xm-red: "#d4161c"
+      xm-green: "#14502a"
+      xm-cream: "#fff4dc"
+      xm-tinsel: "#d9dee3"
+      xm-tape: "#c6cbd0"
+      xm-sign-display: "none"
+      xm-twinkle: "5.3s"
+      xm-hue: "9s"
+      xm-font-jank: "\"Chalkboard SE\", \"Marker Felt\", \"Comic Sans MS\", \"Comic Neue\", cursive"
+      xm-font: "\"Trebuchet MS\", Verdana, \"Segoe UI\", Roboto, sans-serif"
+      xm-lights: "radial-gradient(circle 4px at 10px 9px, #ff2b2b 0%, #ff2b2b 55%, transparent 100%), radial-gradient(circle 4px at 30px 9px, #2bff5a 0%, #2bff5a 55%, transparent 100%), radial-gradient(circle 4px at 50px 9px, #3a7bff 0%, #3a7bff 55%, transparent 100%), radial-gradient(circle 4px at 70px 9px, #ffd21f 0%, #ffd21f 55%, transparent 100%), radial-gradient(circle 4px at 90px 9px, #ff8a1f 0%, #ff8a1f 55%, transparent 100%), linear-gradient(180deg, transparent 3px, #0a2a12 3px, #0a2a12 5px, transparent 5px)"
+      xm-blueprint-line: "repeating-linear-gradient(90deg, #ff2b2b 0px, #ff2b2b 55px, #2bff5a 55px, #2bff5a 110px, #ffd21f 110px, #ffd21f 165px, #3a7bff 165px, #3a7bff 220px)"
+      xm-plate: "radial-gradient(circle 4px at 10px 9px, #ff2b2b 0%, #ff2b2b 55%, transparent 100%) 0 0 / 100px 14px repeat-x, radial-gradient(circle 4px at 30px 9px, #2bff5a 0%, #2bff5a 55%, transparent 100%) 0 0 / 100px 14px repeat-x, radial-gradient(circle 4px at 50px 9px, #3a7bff 0%, #3a7bff 55%, transparent 100%) 0 0 / 100px 14px repeat-x, radial-gradient(circle 4px at 70px 9px, #ffd21f 0%, #ffd21f 55%, transparent 100%) 0 0 / 100px 14px repeat-x, radial-gradient(circle 4px at 90px 9px, #ff8a1f 0%, #ff8a1f 55%, transparent 100%) 0 0 / 100px 14px repeat-x, linear-gradient(180deg, transparent 3px, #0a2a12 3px, #0a2a12 5px, transparent 5px) 0 0 / 100px 14px repeat-x, radial-gradient(circle 1px at 13px 17px, rgba(217,222,227,0.55) 98%, transparent), radial-gradient(circle 1px at 61px 43px, rgba(217,222,227,0.40) 98%, transparent), radial-gradient(circle 1px at 37px 71px, rgba(217,222,227,0.50) 98%, transparent), linear-gradient(180deg, #14502a 0%, #0f3d20 55%, #0b2f19 100%)"
+      xm-background: "radial-gradient(circle 1.6px at 20px 30px, rgba(255,255,255,0.75) 98%, transparent) 0 0 / 97px 97px, radial-gradient(circle 2px at 40px 90px, rgba(255,255,255,0.65) 98%, transparent) 0 0 / 173px 173px, radial-gradient(ellipse 60% 40% at 0% 105%, rgba(212,22,28,0.35) 0%, transparent 100%), linear-gradient(180deg, #0a2414 0%, #06140b 100%) fixed"
+      primary-color: "#d4161c"
+      accent-color: "#ffd21f"
+      accent: "#ff2b2b"
+      dark-primary-color: "#8e0c11"
+      light-primary-color: "#ff7a7a"
+      primary-text-color: "#fff4dc"
+      secondary-text-color: "#cfe3c5"
+      text-primary-color: "#ffffff"
+      disabled-text-color: "#5f8870"
+      divider-color: "rgba(255, 244, 220, 0.20)"
+      primary-background-color: "#06140b"
+      secondary-background-color: "#0d2a17"
+      error-color: "#ff2b2b"
+      warning-color: "#ffd21f"
+      success-color: "#2bff5a"
+      info-color: "#4fc3ff"
+      ha-font-family-body: "\"Trebuchet MS\", Verdana, \"Segoe UI\", Roboto, sans-serif"
+      primary-font-family: "\"Trebuchet MS\", Verdana, \"Segoe UI\", Roboto, sans-serif"
+      paper-font-common-base_-_font-family: "\"Trebuchet MS\", Verdana, \"Segoe UI\", Roboto, sans-serif"
+      paper-font-body1_-_font-family: "\"Trebuchet MS\", Verdana, \"Segoe UI\", Roboto, sans-serif"
+      lovelace-background: "var(--xm-background)"
+      background-image: "var(--xm-background)"
+      ha-card-background: "var(--xm-plate)"
+      card-background-color: "#0d2a17"
+      ha-card-border-radius: "6px"
+      ha-card-border-width: "2px"
+      ha-card-border-color: "rgba(255, 244, 220, 0.55)"
+      ha-card-box-shadow: "0 6px 16px rgba(0, 0, 0, 0.7)"
+      ha-card-header-color: "#fff4dc"
+      ha-card-header-font-size: "16px"
+      ha-card-header-font-family: "\"Chalkboard SE\", \"Marker Felt\", \"Comic Sans MS\", \"Comic Neue\", cursive"
+      ha-heading-card-title-color: "#fff4dc"
+      ha-heading-card-title-font-size: "16px"
+      ha-heading-card-title-font-weight: "700"
+      ha-heading-card-subtitle-color: "#cfe3c5"
+      mdc-theme-surface: "#0d2a17"
+      ha-dialog-surface-background: "#0d2a17"
+      ha-dialog-border-radius: "8px"
+      mdc-theme-primary: "#ff2b2b"
+      mdc-theme-on-primary: "#ffffff"
+      mdc-theme-text-primary-on-background: "#fff4dc"
+      app-header-background-color: "#082012"
+      app-header-text-color: "#fff4dc"
+      app-header-selection-bar-color: "#ff2b2b"
+      app-header-edit-background-color: "#8e0c11"
+      sidebar-background-color: "#071a0e"
+      sidebar-text-color: "#cfe3c5"
+      sidebar-icon-color: "#76a389"
+      sidebar-selected-text-color: "#ffffff"
+      sidebar-selected-icon-color: "#ffd21f"
+      sidebar-selected-background-color: "rgba(212, 22, 28, 0.80)"
+      sidebar-menu-button-text-color: "#fff4dc"
+      input-fill-color: "rgba(255, 244, 220, 0.07)"
+      mdc-text-field-fill-color: "rgba(255, 244, 220, 0.07)"
+      input-ink-color: "#fff4dc"
+      input-label-ink-color: "#cfe3c5"
+      code-editor-background-color: "#071a0e"
+      switch-checked-color: "#ff2b2b"
+      switch-checked-button-color: "#ffffff"
+      switch-checked-track-color: "#8e0c11"
+      switch-unchecked-button-color: "#d9dee3"
+      switch-unchecked-track-color: "#0b2f19"
+      slider-color: "#2bff5a"
+      slider-track-color: "rgba(255, 244, 220, 0.22)"
+      state-icon-color: "#cfe3c5"
+      state-active-color: "#ff2b2b"
+      state-inactive-color: "#6f9a80"
+      state-unavailable-color: "#3f6350"
+      state-light-active-color: "#fff0a8"
+      state-switch-active-color: "#2bff5a"
+      state-input_boolean-active-color: "#ffd21f"
+      state-fan-active-color: "#35e0e8"
+      state-media_player-active-color: "#c77dff"
+      state-lock-locked-color: "#2bff5a"
+      state-lock-unlocked-color: "#ff2b2b"
+      state-lock-jammed-color: "#ff2b2b"
+      state-lock-open-color: "#ff2b2b"
+      state-lock-opening-color: "#ff8a1f"
+      state-lock-unlocking-color: "#ff8a1f"
+      state-lock-locking-color: "#ff8a1f"
+      state-cover-open-color: "#ff8a1f"
+      state-cover-closed-color: "#2bff5a"
+      state-cover-opening-color: "#ffd21f"
+      state-cover-closing-color: "#ffd21f"
+      state-binary_sensor-door-on-color: "#ff2b2b"
+      state-binary_sensor-door-off-color: "#2bff5a"
+      state-binary_sensor-window-on-color: "#ff2b2b"
+      state-binary_sensor-window-off-color: "#2bff5a"
+      state-binary_sensor-motion-on-color: "#ff8a1f"
+      state-binary_sensor-occupancy-on-color: "#ff8a1f"
+      state-alarm_control_panel-disarmed-color: "#2bff5a"
+      state-alarm_control_panel-armed_home-color: "#ffd21f"
+      state-alarm_control_panel-armed_away-color: "#ffd21f"
+      state-alarm_control_panel-armed_night-color: "#ffd21f"
+      state-alarm_control_panel-arming-color: "#ff8a1f"
+      state-alarm_control_panel-pending-color: "#ff8a1f"
+      state-alarm_control_panel-triggered-color: "#ff2b2b"
+      state-person-home-color: "#2bff5a"
+      state-person-not_home-color: "#6f9a80"
+      state-device_tracker-home-color: "#2bff5a"
+      state-climate-heat-color: "#ff8a1f"
+      state-climate-cool-color: "#4fc3ff"
+      state-climate-auto-color: "#ffd21f"
+      state-climate-heat_cool-color: "#c77dff"
+      state-climate-fan_only-color: "#35e0e8"
+      state-climate-dry-color: "#ffd21f"
+      state-climate-idle-color: "#6f9a80"
+      state-sun-above_horizon-color: "#ffd21f"
+      state-sun-below_horizon-color: "#6f9a80"
+      ha-color-fill-primary-quiet-resting: "rgba(212, 22, 28, 0.80)"
+      ha-color-fill-primary-quiet-hover: "rgba(238, 42, 49, 0.88)"
+      ha-color-fill-primary-quiet-active: "rgba(212, 22, 28, 0.80)"
+      ha-color-fill-primary-normal-resting: "rgba(212, 22, 28, 0.88)"
+      ha-color-fill-primary-normal-hover: "rgba(238, 42, 49, 0.94)"
+      ha-color-fill-primary-normal-active: "rgba(212, 22, 28, 0.88)"
+      ha-color-on-primary-quiet: "#fff4dc"
+      ha-color-on-primary-normal: "#fff4dc"
+      ha-color-border-primary-quiet: "color-mix(in srgb, #ff2b2b 50%, transparent)"
+      ha-color-border-primary-normal: "color-mix(in srgb, #ff2b2b 70%, transparent)"
+      ha-color-fill-neutral-quiet-resting: "color-mix(in srgb, #fff4dc 4%, transparent)"
+      ha-color-fill-neutral-quiet-hover: "color-mix(in srgb, #fff4dc 10%, transparent)"
+      ha-color-fill-neutral-quiet-active: "color-mix(in srgb, #fff4dc 7%, transparent)"
+      ha-color-fill-neutral-normal-resting: "color-mix(in srgb, #fff4dc 10%, transparent)"
+      ha-color-fill-neutral-normal-hover: "color-mix(in srgb, #fff4dc 16%, transparent)"
+      ha-color-fill-neutral-normal-active: "color-mix(in srgb, #fff4dc 12%, transparent)"
+      ha-color-on-neutral-quiet: "#cfe3c5"
+      ha-color-on-neutral-normal: "#cfe3c5"
+      ha-color-border-neutral-quiet: "color-mix(in srgb, #fff4dc 14%, transparent)"
+      ha-color-border-neutral-normal: "color-mix(in srgb, #fff4dc 28%, transparent)"
+      ha-color-surface-default: "#0d2a17"
+      ha-color-surface-low: "#06140b"
+      ha-color-on-surface-default: "#fff4dc"
+      ha-color-text-primary: "#fff4dc"
+      ha-color-text-secondary: "#cfe3c5"
+      ha-color-text-link: "#ffb3b3"
+      ha-color-form-background: "rgba(255, 244, 220, 0.07)"
+      ha-color-form-background-hover: "rgba(255, 244, 220, 0.11)"
+      ha-color-form-background-disabled: "rgba(255, 244, 220, 0.03)"
+      ha-color-text-disabled: "#5f8870"
+      dialog-backdrop-filter: "none"
+      ha-color-primary-05: "#240204"
+      ha-color-primary-10: "#4a0408"
+      ha-color-primary-20: "#790a10"
+      ha-color-primary-30: "#a80f15"
+      ha-color-primary-40: "#d4161c"
+      ha-color-primary-50: "#ee2a31"
+      ha-color-primary-60: "#f5565c"
+      ha-color-primary-70: "#f97c80"
+      ha-color-primary-80: "#fcaaac"
+      ha-color-primary-90: "#fed6d7"
+      ha-color-primary-95: "#fff0f0"
+      ha-color-neutral-05: "#040a06"
+      ha-color-neutral-10: "#08140c"
+      ha-color-neutral-20: "#0d2015"
+      ha-color-neutral-30: "#14301f"
+      ha-color-neutral-40: "#1d442c"
+      ha-color-neutral-50: "#2c5f3f"
+      ha-color-neutral-60: "#4a7e5d"
+      ha-color-neutral-70: "#76a389"
+      ha-color-neutral-80: "#a4c6b2"
+      ha-color-neutral-90: "#d0e3d7"
+      ha-color-neutral-95: "#ecf5ef"
+      clear-background-color: "#06140b"
+      text-light-primary-color: "#fff4dc"
+      outline-color: "rgba(255, 244, 220, 0.38)"
+      scrollbar-thumb-color: "#14502a"
+      ha-section-title-color: "#fff4dc"
+      app-header-edit-text-color: "#fff4dc"
+      sidebar-menu-button-background-color: "transparent"
+      sidebar-border-color: "rgba(255, 244, 220, 0.38)"
+      state-icon-unavailable-color: "#3f6350"
+      state-on-color: "#2bff5a"
+      state-off-color: "#6f9a80"
+      state-light-inactive-color: "#6f9a80"
+      state-icon-active-color: "#2bff5a"
+      paper-item-icon-color: "#6f9a80"
+      state-climate-off-color: "#6f9a80"
+      state-update-active-color: "#ffd21f"
+      state-fan-inactive-color: "#6f9a80"
+      red-color: "#ff2b2b"
+      pink-color: "#ff7ab8"
+      purple-color: "#c77dff"
+      deep-purple-color: "#9a5de6"
+      indigo-color: "#6a7dff"
+      blue-color: "#3a7bff"
+      light-blue-color: "#4fc3ff"
+      cyan-color: "#35e0e8"
+      teal-color: "#2fd9b0"
+      green-color: "#2bff5a"
+      light-green-color: "#8dff9c"
+      lime-color: "#c4f52a"
+      yellow-color: "#ffd21f"
+      amber-color: "#ffd21f"
+      orange-color: "#ff8a1f"
+      deep-orange-color: "#ff5a1f"
+      brown-color: "#a06a3a"
+      light-grey-color: "#cfe3c5"
+      grey-color: "#6f9a80"
+      dark-grey-color: "#19482b"
+      blue-grey-color: "#6f9a80"
+      disabled-color: "#3f6350"
+      switch-unchecked-color: "#6f9a80"
+      slider-secondary-color: "rgba(255, 43, 43, 0.30)"
+      slider-bar-color: "rgba(255, 43, 43, 0.30)"
+      paper-slider-knob-color: "#ff2b2b"
+      paper-slider-active-color: "#ff2b2b"
+      paper-slider-container-color: "#0b2f19"
+      control-slider-color: "#ff2b2b"
+      control-slider-background: "#0b2f19"
+      control-slider-background-opacity: "1"
+      control-select-color: "#ff2b2b"
+      control-select-background: "#0b2f19"
+      control-select-background-opacity: "1"
+      control-button-background-color: "#0b2f19"
+      control-button-icon-color: "#cfe3c5"
+      control-button-focused-icon-color: "#fff4dc"
+      mdc-ripple-color: "#ff2b2b"
+      mdc-checkbox-unchecked-color: "#cfe3c5"
+      mdc-radio-unchecked-color: "#cfe3c5"
+      mdc-button-outline-color: "rgba(255, 244, 220, 0.38)"
+      wa-form-control-background-color: "rgba(255, 244, 220, 0.07)"
+      wa-form-control-border-color: "rgba(255, 244, 220, 0.38)"
+      wa-form-control-value-color: "#fff4dc"
+      wa-form-control-placeholder-color: "#cfe3c5"
+      wa-focus-ring-color: "#ff2b2b"
+      md-sys-color-surface: "#0d2a17"
+      md-sys-color-surface-dim: "#0d2a17"
+      md-sys-color-surface-bright: "#19482b"
+      md-sys-color-surface-container-lowest: "#0d2a17"
+      md-sys-color-surface-container-low: "#0d2a17"
+      md-sys-color-surface-container: "#123620"
+      md-sys-color-surface-container-high: "#123620"
+      md-sys-color-surface-container-highest: "#19482b"
+      md-sys-color-surface-variant: "#123620"
+      md-sys-color-on-surface: "#fff4dc"
+      md-sys-color-on-surface-variant: "#cfe3c5"
+      md-sys-color-primary: "#ff2b2b"
+      md-sys-color-on-primary: "#ffffff"
+      md-sys-color-secondary: "#ff2b2b"
+      md-sys-color-on-secondary: "#ffffff"
+      md-sys-color-primary-container: "rgba(212, 22, 28, 0.80)"
+      md-sys-color-on-primary-container: "#ff7a7a"
+      md-sys-color-secondary-container: "rgba(212, 22, 28, 0.80)"
+      md-sys-color-on-secondary-container: "#ff7a7a"
+      md-sys-color-outline: "rgba(255, 244, 220, 0.38)"
+      md-sys-color-outline-variant: "rgba(255, 244, 220, 0.18)"
+      md-sys-color-background: "#0d2a17"
+      md-sys-color-on-background: "#fff4dc"
+      md-menu-container-color: "#0d2a17"
+      md-list-container-color: "#0d2a17"
+      md-list-item-label-text-color: "#fff4dc"
+      md-list-item-supporting-text-color: "#cfe3c5"
+      mdc-dialog-scrim-color: "rgba(2, 8, 4, 0.84)"
+      more-info-header-background: "#123620"
+      paper-dialog-background-color: "#0d2a17"
+      ha-badge-background-color: "#0d2a17"
+      ha-badge-border-color: "rgba(255, 244, 220, 0.38)"
+      ha-assist-chip-filled-container-color: "#19482b"
+      chip-background-color: "#19482b"
+      label-badge-background-color: "#0d2a17"
+      label-badge-text-color: "#fff4dc"
+      label-badge-red: "#ff2b2b"
+      label-badge-blue: "#3a7bff"
+      label-badge-green: "#2bff5a"
+      label-badge-yellow: "#ffd21f"
+      label-badge-grey: "#6f9a80"
+      table-header-background-color: "#123620"
+      table-row-background-color: "#0d2a17"
+      table-row-alternative-background-color: "#123620"
+      data-table-background-color: "#0d2a17"
+      codemirror-property: "#ff7a7a"
+      codemirror-keyword: "#ff2b2b"
+      codemirror-string: "#fff4dc"
+      codemirror-number: "#3a7bff"
+      codemirror-comment: "#6f9a80"
+      history-unknown-color: "#0b2f19"
+      history-unavailable-color: "#123620"
+      energy-grid-consumption-color: "#3a7bff"
+      energy-grid-return-color: "#2bff5a"
+      energy-solar-color: "#ffd21f"
+      energy-battery-in-color: "#ff8a1f"
+      energy-battery-out-color: "#ff8a1f"
+      energy-gas-color: "#3a7bff"
+      energy-water-color: "#3a7bff"
+      energy-non-fossil-color: "#2bff5a"
+      gauge-color-green: "#2bff5a"
+      graph-color-1: "#ff2b2b"
+      graph-color-2: "#2bff5a"
+      graph-color-3: "#ffd21f"
+      graph-color-4: "#3a7bff"
+      graph-color-5: "#ff8a1f"
+      graph-color-6: "#c77dff"
+      graph-color-7: "#fff4dc"
+      graph-color-8: "#d9dee3"
+      xm-plate-bare: "radial-gradient(circle 1px at 13px 17px, rgba(217,222,227,0.55) 98%, transparent), radial-gradient(circle 1px at 61px 43px, rgba(217,222,227,0.40) 98%, transparent), radial-gradient(circle 1px at 37px 71px, rgba(217,222,227,0.50) 98%, transparent), linear-gradient(180deg, #14502a 0%, #0f3d20 55%, #0b2f19 100%)"
+    light: *xm
+
+  card-mod-theme: Taskmaster Christmas
+  card-mod-root: |
+    {%- set greets = ["MERY CHRISMAS Y'ALL", "HAPPY HOLLERDAYS", "SANTY CLAWS IS COMIN", "HO HO HO (GET THE BEER)", "FELIZ NAVEEDAD", "SEASONS GREATINGS", "DECK THE DOLLAR STORE", "O CHRISMAS TREE (ITS FAKE)", "MERRY CRISPMUS", "FROSTY THE SNOWMUN", "KEEP YER LIGHTS ON", "NO PRESENTS? WE GOT LIGHTS", "JINGLE BELLS, CARAVAN SMELLS", "HAPPY BIRFDAY JESUS", "WALKIN IN A WINTER WONDERLAN"] -%}
+    {%- set pick = ((as_timestamp(now()) // 900) | int) % (greets | length) -%}
+    .toolbar { position: relative; overflow: visible; }
+    .toolbar::after {
+      content: "{{ greets[pick] }}";
+      display: var(--xm-banner-display, block);
+      position: absolute;
+      left: 50%;
+      bottom: -12px;
+      transform: translateX(-50%) rotate(-1deg);
+      padding: 4px 12px 2px;
+      font: 700 11px/1.1 var(--xm-font-jank);
+      letter-spacing: .04em;
+      white-space: nowrap;
+      color: #3a1f0a;
+      background: linear-gradient(180deg, rgba(198, 203, 208, 0.95) 0px, rgba(198, 203, 208, 0.95) 4px, transparent 4px), #d8b583;
+      border: 1px dashed #8a6a3a;
+      pointer-events: none;
+      z-index: 6;
+    }
+    @media (max-width: 1000px) { .toolbar::after { display: none; } }
+    /* the little scene: a fixed, click-through overlay in front of the cards (a fixed *background* is ignored on iOS) */
+    :host::after {
+      content: "";
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      width: clamp(230px, 38vw, 500px);
+      aspect-ratio: 640 / 250;
+      background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%2730%20850%20640%20250%27%3E%0A%3Cdefs%3E%3Cfilter%20id%3D%27b%27%20x%3D%27-60%25%27%20y%3D%27-60%25%27%20width%3D%27220%25%27%20height%3D%27220%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%276%27%2F%3E%3C%2Ffilter%3E%0A%3Cfilter%20id%3D%27b2%27%20x%3D%27-60%25%27%20y%3D%27-60%25%27%20width%3D%27220%25%27%20height%3D%27220%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%2718%27%2F%3E%3C%2Ffilter%3E%3ClinearGradient%20id%3D%27fg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23000%27%2F%3E%3Cstop%20offset%3D%27.12%27%20stop-color%3D%27%23fff%27%2F%3E%3C%2FlinearGradient%3E%3Cmask%20id%3D%27fm%27%20maskUnits%3D%27userSpaceOnUse%27%20x%3D%2730%27%20y%3D%27850%27%20width%3D%27640%27%20height%3D%27250%27%3E%3Crect%20x%3D%2730%27%20y%3D%27850%27%20width%3D%27640%27%20height%3D%27250%27%20fill%3D%27url%28%23fg%29%27%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%27url%28%23fm%29%27%3E%0A%3Cpath%20d%3D%27M40%2C880%20L75.0%2C956.5%20L57.5%2C956.5%20L82.0%2C1016.0%20L61.0%2C1016.0%20L92.5%2C1050%20L-12.5%2C1050%20L19.0%2C1016.0%20L-2.0%2C1016.0%20L22.5%2C956.5%20L5.0%2C956.5%20Z%27%20fill%3D%27%230a2614%27%2F%3E%3Cpath%20d%3D%27M40%2C880%20L54.0%2C914.0%20L26.0%2C914.0%20Z%27%20fill%3D%27%23e8f0f4%27%20fill-opacity%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M95%2C930%20L121.0%2C984.0%20L108.0%2C984.0%20L126.2%2C1026.0%20L110.6%2C1026.0%20L134.0%2C1050%20L56.0%2C1050%20L79.4%2C1026.0%20L63.8%2C1026.0%20L82.0%2C984.0%20L69.0%2C984.0%20Z%27%20fill%3D%27%230a2614%27%2F%3E%3Cpath%20d%3D%27M95%2C930%20L105.4%2C954.0%20L84.6%2C954.0%20Z%27%20fill%3D%27%23e8f0f4%27%20fill-opacity%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M640%2C870%20L677.0%2C951.0%20L658.5%2C951.0%20L684.4%2C1014.0%20L662.2%2C1014.0%20L695.5%2C1050%20L584.5%2C1050%20L617.8%2C1014.0%20L595.6%2C1014.0%20L621.5%2C951.0%20L603.0%2C951.0%20Z%27%20fill%3D%27%230a2614%27%2F%3E%3Cpath%20d%3D%27M640%2C870%20L654.8%2C906.0%20L625.2%2C906.0%20Z%27%20fill%3D%27%23e8f0f4%27%20fill-opacity%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M588%2C940%20L613.0%2C989.5%20L600.5%2C989.5%20L618.0%2C1028.0%20L603.0%2C1028.0%20L625.5%2C1050%20L550.5%2C1050%20L573.0%2C1028.0%20L558.0%2C1028.0%20L575.5%2C989.5%20L563.0%2C989.5%20Z%27%20fill%3D%27%230a2614%27%2F%3E%3Cpath%20d%3D%27M588%2C940%20L598.0%2C962.0%20L578.0%2C962.0%20Z%27%20fill%3D%27%23e8f0f4%27%20fill-opacity%3D%27.8%27%2F%3E%0A%3Cpath%20d%3D%27M-300%2C1056%20Q60%2C1044%20250%2C1050%20T700%2C1048%20V1300%20H-300%20Z%27%20fill%3D%27%23e4edf2%27%20fill-opacity%3D%27.9%27%2F%3E%0A%3Cpath%20d%3D%27M-300%2C1080%20Q200%2C1068%20700%2C1076%20V1300%20H-300%20Z%27%20fill%3D%27%23cdd9e1%27%20fill-opacity%3D%27.7%27%2F%3E%0A%3C%21--%20caravan%20--%3E%0A%3Crect%20x%3D%27196%27%20y%3D%271040%27%20width%3D%2726%27%20height%3D%2720%27%20fill%3D%27%23a9763c%27%2F%3E%3Crect%20x%3D%27424%27%20y%3D%271040%27%20width%3D%2726%27%20height%3D%2720%27%20fill%3D%27%23a9763c%27%2F%3E%0A%3Cpath%20d%3D%27M96%2C1030%20L170%2C1018%20M96%2C1030%20L170%2C1040%27%20stroke%3D%27%237b8187%27%20stroke-width%3D%275%27%20fill%3D%27none%27%2F%3E%3Ccircle%20cx%3D%2794%27%20cy%3D%271030%27%20r%3D%276%27%20fill%3D%27%23555b61%27%2F%3E%0A%3Cpath%20d%3D%27M104%2C1030%20V1058%27%20stroke%3D%27%236f7479%27%20stroke-width%3D%275%27%2F%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%271060%27%20r%3D%276%27%20fill%3D%27%232a2e32%27%2F%3E%0A%3Cpath%20d%3D%27M170%2C1034%20V962%20C170%2C916%20200%2C904%20250%2C902%20Q323%2C892%20396%2C902%20C446%2C904%20476%2C916%20476%2C962%20V1034%20Q476%2C1042%20468%2C1042%20H178%20Q170%2C1042%20170%2C1034%20Z%27%20fill%3D%27%23f1eee3%27%20stroke%3D%27%23c4bfae%27%20stroke-width%3D%273%27%2F%3E%0A%3Cpath%20d%3D%27M170%2C1000%20H476%20V1034%20Q476%2C1042%20468%2C1042%20H178%20Q170%2C1042%20170%2C1034%20Z%27%20fill%3D%27%23a9d1bd%27%2F%3E%0A%3Cpath%20d%3D%27M170%2C1000%20H476%27%20stroke%3D%27%238fb9a4%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M170%2C934%20H476%27%20stroke%3D%27%23d6d1c0%27%20stroke-width%3D%272%27%2F%3E%0A%3Cpath%20d%3D%27M176%2C940%20C178%2C912%20206%2C903%20252%2C901%20Q323%2C892%20394%2C901%20C440%2C903%20470%2C912%20472%2C940%27%20stroke%3D%27%23dfe2e5%27%20stroke-width%3D%276%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%0A%3Cg%20stroke%3D%27%23e8ecef%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M476%2C922%20L490%2C904%27%2F%3E%3Cpath%20d%3D%27M484%2C912%20L496%2C918%27%2F%3E%3C%2Fg%3E%0A%3C%21--%20big%20left%20window%3A%20wide%2C%20horizontal%20bar%2C%20low%20on%20the%20body%20--%3E%0A%3Crect%20x%3D%27185%27%20y%3D%27950%27%20width%3D%2756%27%20height%3D%2732%27%20rx%3D%274%27%20fill%3D%27%23ffd98a%27%2F%3E%0A%3Cpath%20d%3D%27M188%2C953%20H198%20L196%2C979%20H188%20Z%20M230%2C953%20H238%20V979%20H233%20Z%27%20fill%3D%27%23f2d0c2%27%20opacity%3D%27.9%27%2F%3E%0A%3Crect%20x%3D%27185%27%20y%3D%27950%27%20width%3D%2756%27%20height%3D%2732%27%20rx%3D%274%27%20fill%3D%27none%27%20stroke%3D%27%23aab0b5%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M185%2C966%20H241%27%20stroke%3D%27%23aab0b5%27%20stroke-width%3D%273%27%2F%3E%0A%3Crect%20x%3D%27185%27%20y%3D%27950%27%20width%3D%2756%27%20height%3D%2732%27%20rx%3D%274%27%20fill%3D%27%23ffd98a%27%20opacity%3D%27.5%27%20filter%3D%27url%28%23b%29%27%2F%3E%0A%3C%21--%20small%20high%20window%20--%3E%0A%3Crect%20x%3D%27360%27%20y%3D%27929%27%20width%3D%2754%27%20height%3D%2722%27%20rx%3D%274%27%20fill%3D%27%23ffd98a%27%2F%3E%3Cpath%20d%3D%27M363%2C932%20H371%20L369%2C948%20H363%20Z%27%20fill%3D%27%23f2d0c2%27%20opacity%3D%27.9%27%2F%3E%0A%3Crect%20x%3D%27360%27%20y%3D%27929%27%20width%3D%2754%27%20height%3D%2722%27%20rx%3D%274%27%20fill%3D%27none%27%20stroke%3D%27%23aab0b5%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M360%2C940%20H414%27%20stroke%3D%27%23aab0b5%27%20stroke-width%3D%273%27%2F%3E%0A%3Crect%20x%3D%27360%27%20y%3D%27929%27%20width%3D%2754%27%20height%3D%2722%27%20fill%3D%27%23ffd98a%27%20opacity%3D%27.5%27%20filter%3D%27url%28%23b%29%27%2F%3E%0A%3C%21--%20narrow%20full-height%20door%20with%20flower%20panel%20--%3E%0A%3Crect%20x%3D%27257%27%20y%3D%27923%27%20width%3D%2737%27%20height%3D%27115%27%20rx%3D%274%27%20fill%3D%27%232f6b45%27%20stroke%3D%27%23aab0b5%27%20stroke-width%3D%273%27%2F%3E%0A%3Crect%20x%3D%27260%27%20y%3D%27926%27%20width%3D%2731%27%20height%3D%2750%27%20rx%3D%273%27%20fill%3D%27%23e8a82a%27%2F%3E%0A%3Cg%20fill%3D%27%232e6b4a%27%3E%3Cellipse%20cx%3D%27270%27%20cy%3D%27944%27%20rx%3D%278%27%20ry%3D%274%27%20transform%3D%27rotate%2845%20270%20944%29%27%2F%3E%3Cellipse%20cx%3D%27281%27%20cy%3D%27956%27%20rx%3D%278%27%20ry%3D%274%27%20transform%3D%27rotate%2845%20281%20956%29%27%2F%3E%3Cellipse%20cx%3D%27281%27%20cy%3D%27944%27%20rx%3D%278%27%20ry%3D%274%27%20transform%3D%27rotate%28-45%20281%20944%29%27%2F%3E%3Cellipse%20cx%3D%27270%27%20cy%3D%27956%27%20rx%3D%278%27%20ry%3D%274%27%20transform%3D%27rotate%28-45%20270%20956%29%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27275.5%27%20cy%3D%27950%27%20r%3D%273%27%20fill%3D%27%23c4161c%27%2F%3E%0A%3Crect%20x%3D%27265%27%20y%3D%271006%27%20width%3D%2722%27%20height%3D%276%27%20fill%3D%27%23e9e4d4%27%2F%3E%3Ccircle%20cx%3D%27289%27%20cy%3D%27990%27%20r%3D%272.5%27%20fill%3D%27%23d9dee3%27%2F%3E%0A%3Crect%20x%3D%27249%27%20y%3D%271036%27%20width%3D%2756%27%20height%3D%2722%27%20rx%3D%274%27%20fill%3D%27%23c9a24a%27%2F%3E%3Cpath%20d%3D%27M259%2C1036%20V1058%20M273%2C1036%20V1058%20M287%2C1036%20V1058%20M298%2C1036%20V1058%27%20stroke%3D%27%239a7a2c%27%20stroke-width%3D%272%27%2F%3E%0A%3C%21--%20small%20wheel%20--%3E%0A%3Cpath%20d%3D%27M313%2C1043%20V1038%20a22%2C22%200%200%201%2044%2C0%20V1043%20Z%27%20fill%3D%27%23202427%27%2F%3E%3Ccircle%20cx%3D%27335%27%20cy%3D%271043%27%20r%3D%2718%27%20fill%3D%27%2315181a%27%2F%3E%3Ccircle%20cx%3D%27335%27%20cy%3D%271043%27%20r%3D%277.5%27%20fill%3D%27%23d4161c%27%2F%3E%3Ccircle%20cx%3D%27335%27%20cy%3D%271043%27%20r%3D%273%27%20fill%3D%27%23e9ecef%27%2F%3E%0A%3C%21--%20flowers%20%2B%20picket%20fence%20--%3E%0A%3Cg%20transform%3D%27translate%280%2022%29%27%3E%3Cpath%20d%3D%27M160%2C1018%20V992%27%20stroke%3D%27%232e7a3a%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%27986%27%20r%3D%279%27%20fill%3D%27%23ffc61a%27%2F%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%27986%27%20r%3D%274.5%27%20fill%3D%27%236b3d12%27%2F%3E%3Cpath%20d%3D%27M190%2C1018%20V978%27%20stroke%3D%27%232e7a3a%27%20stroke-width%3D%273%27%2F%3E%3Crect%20x%3D%27186%27%20y%3D%27958%27%20width%3D%278%27%20height%3D%2730%27%20rx%3D%274%27%20fill%3D%27%238b6bff%27%2F%3E%3Crect%20x%3D%27188%27%20y%3D%27949%27%20width%3D%275%27%20height%3D%2714%27%20rx%3D%272.5%27%20fill%3D%27%23a78cff%27%2F%3E%3Cpath%20d%3D%27M215%2C1018%20V992%27%20stroke%3D%27%232e7a3a%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27215%27%20cy%3D%27986%27%20r%3D%279%27%20fill%3D%27%23ffc61a%27%2F%3E%3Ccircle%20cx%3D%27215%27%20cy%3D%27986%27%20r%3D%274.5%27%20fill%3D%27%236b3d12%27%2F%3E%3Cpath%20d%3D%27M388%2C1018%20V992%27%20stroke%3D%27%232e7a3a%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27388%27%20cy%3D%27986%27%20r%3D%279%27%20fill%3D%27%23ffc61a%27%2F%3E%3Ccircle%20cx%3D%27388%27%20cy%3D%27986%27%20r%3D%274.5%27%20fill%3D%27%236b3d12%27%2F%3E%3Cpath%20d%3D%27M450%2C1018%20V978%27%20stroke%3D%27%232e7a3a%27%20stroke-width%3D%273%27%2F%3E%3Crect%20x%3D%27446%27%20y%3D%27958%27%20width%3D%278%27%20height%3D%2730%27%20rx%3D%274%27%20fill%3D%27%238b6bff%27%2F%3E%3Crect%20x%3D%27448%27%20y%3D%27949%27%20width%3D%275%27%20height%3D%2714%27%20rx%3D%272.5%27%20fill%3D%27%23a78cff%27%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%27M146%2C1062%20V1042%20L150.5%2C1036%20L155%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M159%2C1062%20V1042%20L163.5%2C1036%20L168%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M172%2C1062%20V1042%20L176.5%2C1036%20L181%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M185%2C1062%20V1042%20L189.5%2C1036%20L194%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M198%2C1062%20V1042%20L202.5%2C1036%20L207%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M211%2C1062%20V1042%20L215.5%2C1036%20L220%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M224%2C1062%20V1042%20L228.5%2C1036%20L233%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M237%2C1062%20V1042%20L241.5%2C1036%20L246%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M367%2C1062%20V1042%20L371.5%2C1036%20L376%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M380%2C1062%20V1042%20L384.5%2C1036%20L389%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M393%2C1062%20V1042%20L397.5%2C1036%20L402%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M406%2C1062%20V1042%20L410.5%2C1036%20L415%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M419%2C1062%20V1042%20L423.5%2C1036%20L428%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M432%2C1062%20V1042%20L436.5%2C1036%20L441%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M445%2C1062%20V1042%20L449.5%2C1036%20L454%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M458%2C1062%20V1042%20L462.5%2C1036%20L467%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M471%2C1062%20V1042%20L475.5%2C1036%20L480%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M484%2C1062%20V1042%20L488.5%2C1036%20L493%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M497%2C1062%20V1042%20L501.5%2C1036%20L506%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M510%2C1062%20V1042%20L514.5%2C1036%20L519%2C1042%20V1062%20Z%27%20fill%3D%27%23f6f6f2%27%20stroke%3D%27%23cfd3d6%27%20stroke-width%3D%271%27%2F%3E%0A%3Cpath%20d%3D%27M146%2C1046%20H240%20M146%2C1057%20H240%20M366%2C1046%20H520%20M366%2C1057%20H520%27%20stroke%3D%27%23e8e8e2%27%20stroke-width%3D%273%27%2F%3E%0A%3C%21--%20mailbox%20--%3E%0A%3Crect%20x%3D%27420%27%20y%3D%271012%27%20width%3D%277%27%20height%3D%2748%27%20fill%3D%27%23a8231c%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27986%27%20width%3D%2746%27%20height%3D%2726%27%20rx%3D%276%27%20fill%3D%27%231b1e21%27%20stroke%3D%27%234a4f55%27%20stroke-width%3D%271.5%27%2F%3E%3Crect%20x%3D%27432%27%20y%3D%27980%27%20width%3D%274%27%20height%3D%2714%27%20fill%3D%27%23e0301f%27%2F%3E%3Crect%20x%3D%27428%27%20y%3D%27980%27%20width%3D%2712%27%20height%3D%275%27%20fill%3D%27%23e0301f%27%2F%3E%0A%3C%21--%20lights%20--%3E%0A%3Cpath%20d%3D%27M176%2C946%20C180%2C914%20206%2C906%20250%2C904%20Q323%2C895%20396%2C904%20C440%2C906%20466%2C914%20470%2C946%27%20stroke%3D%27%230a2a12%27%20stroke-width%3D%272%27%20fill%3D%27none%27%2F%3E%3Cpath%20d%3D%27M470%2C946%20Q570%2C1040%20610%2C1000%27%20stroke%3D%27%230a2a12%27%20stroke-width%3D%272%27%20fill%3D%27none%27%2F%3E%0A%3Cg%20opacity%3D%27.8%27%20filter%3D%27url%28%23b%29%27%3E%3Ccircle%20cx%3D%27176%27%20cy%3D%27951%27%20r%3D%279%27%20fill%3D%27%23ff2b2b%27%2F%3E%3Ccircle%20cx%3D%27184%27%20cy%3D%27933%27%20r%3D%279%27%20fill%3D%27%232bff5a%27%2F%3E%3Ccircle%20cx%3D%27199%27%20cy%3D%27921%27%20r%3D%279%27%20fill%3D%27%233a7bff%27%2F%3E%3Ccircle%20cx%3D%27217%27%20cy%3D%27913%27%20r%3D%279%27%20fill%3D%27%23ffd21f%27%2F%3E%3Ccircle%20cx%3D%27237%27%20cy%3D%27910%27%20r%3D%279%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Ccircle%20cx%3D%27257%27%20cy%3D%27909%27%20r%3D%279%27%20fill%3D%27%23ff2b2b%27%2F%3E%3Ccircle%20cx%3D%27276%27%20cy%3D%27907%27%20r%3D%279%27%20fill%3D%27%232bff5a%27%2F%3E%3Ccircle%20cx%3D%27296%27%20cy%3D%27906%27%20r%3D%279%27%20fill%3D%27%233a7bff%27%2F%3E%3Ccircle%20cx%3D%27316%27%20cy%3D%27904%27%20r%3D%279%27%20fill%3D%27%23ffd21f%27%2F%3E%3Ccircle%20cx%3D%27336%27%20cy%3D%27905%27%20r%3D%279%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Ccircle%20cx%3D%27356%27%20cy%3D%27906%27%20r%3D%279%27%20fill%3D%27%23ff2b2b%27%2F%3E%3Ccircle%20cx%3D%27376%27%20cy%3D%27908%27%20r%3D%279%27%20fill%3D%27%232bff5a%27%2F%3E%3Ccircle%20cx%3D%27396%27%20cy%3D%27909%27%20r%3D%279%27%20fill%3D%27%233a7bff%27%2F%3E%3Ccircle%20cx%3D%27416%27%20cy%3D%27910%27%20r%3D%279%27%20fill%3D%27%23ffd21f%27%2F%3E%3Ccircle%20cx%3D%27435%27%20cy%3D%27916%27%20r%3D%279%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Ccircle%20cx%3D%27454%27%20cy%3D%27923%27%20r%3D%279%27%20fill%3D%27%23ff2b2b%27%2F%3E%3Ccircle%20cx%3D%27464%27%20cy%3D%27939%27%20r%3D%279%27%20fill%3D%27%232bff5a%27%2F%3E%3Ccircle%20cx%3D%27470%27%20cy%3D%27950%27%20r%3D%279%27%20fill%3D%27%233a7bff%27%2F%3E%3Ccircle%20cx%3D%27494%27%20cy%3D%27971%27%20r%3D%279%27%20fill%3D%27%23ffd21f%27%2F%3E%3Ccircle%20cx%3D%27516%27%20cy%3D%27989%27%20r%3D%279%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Ccircle%20cx%3D%27537%27%20cy%3D%271002%27%20r%3D%279%27%20fill%3D%27%23ff2b2b%27%2F%3E%3Ccircle%20cx%3D%27555%27%20cy%3D%271010%27%20r%3D%279%27%20fill%3D%27%232bff5a%27%2F%3E%3Ccircle%20cx%3D%27572%27%20cy%3D%271015%27%20r%3D%279%27%20fill%3D%27%233a7bff%27%2F%3E%3Ccircle%20cx%3D%27586%27%20cy%3D%271016%27%20r%3D%279%27%20fill%3D%27%23ffd21f%27%2F%3E%3Ccircle%20cx%3D%27599%27%20cy%3D%271012%27%20r%3D%279%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Ccircle%20cx%3D%27610%27%20cy%3D%271004%27%20r%3D%279%27%20fill%3D%27%23ff2b2b%27%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%27176%27%20cy%3D%27951%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff2b2b%27%2F%3E%3Crect%20x%3D%27174%27%20y%3D%27944%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27184%27%20cy%3D%27933%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%232bff5a%27%2F%3E%3Crect%20x%3D%27183%27%20y%3D%27926%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27199%27%20cy%3D%27921%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%233a7bff%27%2F%3E%3Crect%20x%3D%27197%27%20y%3D%27914%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27217%27%20cy%3D%27913%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ffd21f%27%2F%3E%3Crect%20x%3D%27216%27%20y%3D%27906%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27237%27%20cy%3D%27910%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Crect%20x%3D%27235%27%20y%3D%27903%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27257%27%20cy%3D%27909%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff2b2b%27%2F%3E%3Crect%20x%3D%27255%27%20y%3D%27902%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27276%27%20cy%3D%27907%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%232bff5a%27%2F%3E%3Crect%20x%3D%27275%27%20y%3D%27900%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27296%27%20cy%3D%27906%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%233a7bff%27%2F%3E%3Crect%20x%3D%27295%27%20y%3D%27899%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27316%27%20cy%3D%27904%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ffd21f%27%2F%3E%3Crect%20x%3D%27315%27%20y%3D%27897%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27336%27%20cy%3D%27905%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Crect%20x%3D%27335%27%20y%3D%27898%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27356%27%20cy%3D%27906%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff2b2b%27%2F%3E%3Crect%20x%3D%27355%27%20y%3D%27899%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27376%27%20cy%3D%27908%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%232bff5a%27%2F%3E%3Crect%20x%3D%27375%27%20y%3D%27901%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27396%27%20cy%3D%27909%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%233a7bff%27%2F%3E%3Crect%20x%3D%27395%27%20y%3D%27902%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27416%27%20cy%3D%27910%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ffd21f%27%2F%3E%3Crect%20x%3D%27415%27%20y%3D%27903%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27435%27%20cy%3D%27916%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Crect%20x%3D%27434%27%20y%3D%27909%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27454%27%20cy%3D%27923%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff2b2b%27%2F%3E%3Crect%20x%3D%27452%27%20y%3D%27916%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27464%27%20cy%3D%27939%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%232bff5a%27%2F%3E%3Crect%20x%3D%27463%27%20y%3D%27932%27%20width%3D%273%27%20height%3D%274%27%20fill%3D%27%231a3a22%27%2F%3E%3Cellipse%20cx%3D%27470%27%20cy%3D%27950%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%233a7bff%27%2F%3E%3Cellipse%20cx%3D%27494%27%20cy%3D%27971%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ffd21f%27%2F%3E%3Cellipse%20cx%3D%27516%27%20cy%3D%27989%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Cellipse%20cx%3D%27537%27%20cy%3D%271002%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff2b2b%27%2F%3E%3Cellipse%20cx%3D%27555%27%20cy%3D%271010%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%232bff5a%27%2F%3E%3Cellipse%20cx%3D%27572%27%20cy%3D%271015%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%233a7bff%27%2F%3E%3Cellipse%20cx%3D%27586%27%20cy%3D%271016%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ffd21f%27%2F%3E%3Cellipse%20cx%3D%27599%27%20cy%3D%271012%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Cellipse%20cx%3D%27610%27%20cy%3D%271004%27%20rx%3D%274%27%20ry%3D%276%27%20fill%3D%27%23ff2b2b%27%2F%3E%0A%3C%21--%20flamingo%20--%3E%0A%3Cg%3E%3Cpath%20d%3D%27M70%2C1052%20V1012%20M78%2C1052%20V1014%27%20stroke%3D%27%23ff7aa8%27%20stroke-width%3D%272.5%27%2F%3E%3Cellipse%20cx%3D%2772%27%20cy%3D%271004%27%20rx%3D%2719%27%20ry%3D%2712%27%20fill%3D%27%23ff7aa8%27%2F%3E%3Cpath%20d%3D%27M84%2C998%20C104%2C976%2062%2C958%2080%2C934%27%20stroke%3D%27%23ff7aa8%27%20stroke-width%3D%276%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%0A%3Ccircle%20cx%3D%2781%27%20cy%3D%27931%27%20r%3D%276%27%20fill%3D%27%23ff7aa8%27%2F%3E%3Cpath%20d%3D%27M86%2C931%20L98%2C936%20L86%2C936%20Z%27%20fill%3D%27%23222%27%2F%3E%3Cpath%20d%3D%27M60%2C1000%20q10%2C-8%2022%2C-2%27%20stroke%3D%27%23ff4f8d%27%20stroke-width%3D%273%27%20fill%3D%27none%27%2F%3E%0A%3Cpath%20d%3D%27M72%2C926%20L92%2C930%20L84%2C905%20Z%27%20fill%3D%27%23d4161c%27%2F%3E%3Crect%20x%3D%2772%27%20y%3D%27926%27%20width%3D%2721%27%20height%3D%275%27%20rx%3D%272%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%27904%27%20r%3D%274%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fg%3E%0A%3C%21--%20sad%20inflatable%20snowman%20--%3E%0A%3Cg%20transform%3D%27translate%28-106%200%29%20rotate%287%20716%201040%29%27%3E%3Ccircle%20cx%3D%27716%27%20cy%3D%271020%27%20r%3D%2734%27%20fill%3D%27%23f4f7fa%27%20stroke%3D%27%23c7d4dd%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%27716%27%20cy%3D%27972%27%20r%3D%2725%27%20fill%3D%27%23f4f7fa%27%20stroke%3D%27%23c7d4dd%27%20stroke-width%3D%272%27%2F%3E%0A%3Ccircle%20cx%3D%27712%27%20cy%3D%27936%27%20r%3D%2718%27%20fill%3D%27%23f4f7fa%27%20stroke%3D%27%23c7d4dd%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M696%2C954%20q20%2C12%2040%2C0%27%20stroke%3D%27%23d4161c%27%20stroke-width%3D%277%27%20fill%3D%27none%27%2F%3E%0A%3Cpath%20d%3D%27M712%2C938%20l16%2C3%20l-16%2C3%20Z%27%20fill%3D%27%23ff8a1f%27%2F%3E%3Ccircle%20cx%3D%27706%27%20cy%3D%27937%27%20r%3D%272%27%20fill%3D%27%23222%27%2F%3E%3Ccircle%20cx%3D%27716%27%20cy%3D%27931%27%20r%3D%272%27%20fill%3D%27%23222%27%2F%3E%0A%3Crect%20x%3D%27698%27%20y%3D%27906%27%20width%3D%2728%27%20height%3D%276%27%20fill%3D%27%23222%27%2F%3E%3Crect%20x%3D%27704%27%20y%3D%27886%27%20width%3D%2716%27%20height%3D%2722%27%20fill%3D%27%23222%27%2F%3E%0A%3Cpath%20d%3D%27M690%2C1004%20q8%2C10%2028%2C6%27%20stroke%3D%27%23c7d4dd%27%20stroke-width%3D%272%27%20fill%3D%27none%27%2F%3E%3C%2Fg%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") no-repeat right bottom / 100% 100%;
+      display: var(--xm-scene-display, block);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+  card-mod-card: |
+    {%- set c = config if config is defined else {} -%}
+    {%- set bp_ty = c.type | default('') -%}
+    {%- set cm = c.card_mod if (c.card_mod is defined and c.card_mod is mapping) else {} -%}
+    {%- set cls = cm.get('class', '') | string -%}
+    {%- set greets = ["MERY CHRISMAS Y'ALL", "HAPPY HOLLERDAYS", "SANTY CLAWS IS COMIN", "HO HO HO (GET THE BEER)", "FELIZ NAVEEDAD", "SEASONS GREATINGS", "DECK THE DOLLAR STORE", "O CHRISMAS TREE (ITS FAKE)", "MERRY CRISPMUS", "FROSTY THE SNOWMUN", "KEEP YER LIGHTS ON", "NO PRESENTS? WE GOT LIGHTS", "JINGLE BELLS, CARAVAN SMELLS", "HAPPY BIRFDAY JESUS", "WALKIN IN A WINTER WONDERLAN"] -%}
+    {%- set gi = (c | string | length) % (greets | length) -%}
+    {#- A button-card is a PANEL only if one of its custom fields holds a nested card; otherwise it is a button.
+        Markdown is flat too. Override per card with card_mod: {class: plate | flat}. -#}
+    {%- set ns = namespace(outer=false) -%}
+    {%- if c.custom_fields is defined and c.custom_fields is mapping -%}
+    {%- for k, v in c.custom_fields.items() -%}
+    {%- if v is mapping and v.card is defined -%}{%- set ns.outer = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- endif -%}
+    {%- set inner_btn = ('flat' in cls) or ('plate' not in cls and ((bp_ty == 'custom:button-card' and not ns.outer) or bp_ty == 'markdown')) -%}
+    {%- if 'blueprint' in cls and bp_ty == 'picture-elements' and c.image is defined and c.image is string %}
+    {#- Lighting floor plan: hide the image, paint its alpha stencil in mismatched bulb colours, keep icons on top -#}
+    hui-image { opacity: 0; }
+    #root { position: relative; }
+    #root::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--xm-blueprint-line);
+      -webkit-mask: url("{{ c.image }}") center / 100% 100% no-repeat;
+      mask: url("{{ c.image }}") center / 100% 100% no-repeat;
+      pointer-events: none;
+    }
+    hui-state-icon-element, hui-icon-element { --mdc-icon-size: clamp(20px, 6.2vw, 34px) !important; }
+    {%- endif %}
+
+    {%- if inner_btn %}
+    {#- Buttons inside a panel stay flat: no border, no shadow - just a darker fill -#}
+    ha-card {
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.24);
+      font-family: var(--xm-font);
+    }
+    {%- else %}
+    /* ---------- panels: a crooked string of mismatched lights stapled along the top ---------- */
+    ha-card {
+      position: relative;
+      overflow: hidden;
+      font-family: var(--xm-font);
+      /* the animated string below replaces the static one, so use the plate without bulbs */
+      background: var(--xm-plate-bare);
+    }
+    @keyframes xm-flicker {
+      0%, 44%, 49%, 100% { opacity: 1; }
+      45%, 47%           { opacity: .25; }
+      48%                { opacity: .7; }
+    }
+    @keyframes xm-hue {
+      0%   { filter: hue-rotate(0deg) saturate(1.15); }
+      100% { filter: hue-rotate(360deg) saturate(1.15); }
+    }
+    /* animated twin of the background string: sits exactly on top of it, so cards card-mod reaches
+       flicker and drift through the colours while every other card keeps the static string */
+    @keyframes xm-glow {
+      0%   { filter: hue-rotate(0deg)   saturate(1.15) brightness(1); }
+      44%  { filter: hue-rotate(158deg) saturate(1.15) brightness(1); }
+      45%  { filter: hue-rotate(162deg) saturate(1.15) brightness(.3); }
+      47%  { filter: hue-rotate(169deg) saturate(1.15) brightness(.3); }
+      48%  { filter: hue-rotate(172deg) saturate(1.15) brightness(.75); }
+      49%  { filter: hue-rotate(176deg) saturate(1.15) brightness(1); }
+      100% { filter: hue-rotate(360deg) saturate(1.15) brightness(1); }
+    }
+    ha-card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 14px;
+      background-image: var(--xm-lights);
+      background-size: 100px 14px;
+      background-repeat: repeat-x;
+      pointer-events: none;
+      z-index: 2;
+      animation: xm-glow var(--xm-hue, 9s) linear infinite;
+    }
+    {%- if false %}
+    /* a cardboard sign, taped on and slightly off-level, with the greeting spelled how it sounds */
+    ha-card::after {
+      content: "{{ greets[gi] }}";
+      display: var(--xm-sign-display, block);
+      position: absolute;
+      right: 8px; bottom: 6px;
+      padding: 5px 7px 2px;
+      font: 700 10px/1.1 var(--xm-font-jank);
+      letter-spacing: .02em;
+      color: #3a1f0a;
+      background: linear-gradient(180deg, rgba(198, 203, 208, 0.95) 0px, rgba(198, 203, 208, 0.95) 4px, transparent 4px), #d8b583;
+      border: 1px dashed #8a6a3a;
+      transform: rotate(-3deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+    {%- endif %}
+    {%- endif %}
+
+    {%- if bp_ty == 'heading' %}
+    /* heading cards are labels, not panels: no plate, no light string */
+    ha-card { background: none !important; border: none !important; box-shadow: none !important; overflow: visible; }
+    ha-card::before, ha-card::after { content: none !important; display: none !important; }
+    {%- endif %}
+    /* ---------- headings: marker-pen caps, wonky, with a candy-cane rule ---------- */
+    :host(.type-heading) .content:not(.subtitle),
+    :host .card-header {
+      display: inline-block;
+      font-family: var(--xm-font-jank);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-weight: 700;
+      color: var(--xm-cream);
+      text-shadow: 2px 2px 0 #c4161c, 4px 4px 0 #0a3d17;
+      transform: rotate(-1.2deg);
+    }
+    :host(.type-heading) .container:has(.content.title)::after {
+      content: "";
+      order: 1;
+      flex: 1 1 24px;
+      height: 6px;
+      background: repeating-linear-gradient(45deg, #d4161c 0px, #d4161c 6px, #ffffff 6px, #ffffff 12px);
+      border-radius: 3px;
+    }
+    :host(.type-heading) .badges { order: 2; }
+
+    /* ---------- TILE: glow follows the live state colour; alarms blink like a bad bulb ---------- */
+    :host(.type-tile) ha-tile-icon {
+      filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tile-color) 70%, transparent));
+    }
+    @keyframes xm-alarm {
+      0%, 100% { box-shadow: 0 0 6px color-mix(in srgb, var(--tile-color) 35%, transparent); }
+      50%      { box-shadow: 0 0 22px color-mix(in srgb, var(--tile-color) 85%, transparent); }
+    }
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="unlocked"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="jammed"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="cover"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="alarm_control_panel"][data-state="triggered"]) {
+      animation: xm-alarm 1.2s ease-in-out infinite;
+    }
+
+    /* ---------- THERMOSTAT + WEATHER ---------- */
+    :host(.type-thermostat) ha-state-control-climate-temperature {
+      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--xm-cream) 40%, transparent));
+    }
+    :host(.type-thermostat) .title {
+      font-family: var(--xm-font-jank);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    :host(.type-weather-forecast) .temp-attribute .temp {
+      font-family: var(--xm-font-jank);
+      text-shadow: 2px 2px 0 #c4161c;
+    }

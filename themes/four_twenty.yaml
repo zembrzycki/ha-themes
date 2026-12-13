@@ -1,0 +1,474 @@
+# =====================================================================
+#  FOUR TWENTY - Home Assistant theme (v1)
+#  File: /config/themes/four_twenty.yaml
+#  Look: deep green night with a drawn blunt (glowing ember) bottom-left, smoke
+#        curling up the page, a big glowing leaf; ember-orange glow on anything on.
+#  Safety: locked/closed stay green, unlocked/open/alarm stay red-orange.
+#  Knobs: hz-sign-display ("none" hides stickers), hz-blueprint-line (floor plan).
+#  Needs card-mod. After saving: frontend.reload_themes + hard refresh.
+# =====================================================================
+Four Twenty:
+  modes:
+    dark: &af
+      hz-tilt: "0"
+      hz-shiver: "17s"
+      hz-sign-display: "block"
+      hz-font: "\"Trebuchet MS\", \"Verdana\", \"Segoe UI\", sans-serif"
+      hz-font-head: "Impact, \"Arial Narrow Bold\", \"Arial Black\", sans-serif"
+      hz-blueprint-line: "linear-gradient(90deg, #2b6b0b 0%, #7ddc1f 50%, #a6f03a 100%)"
+      hz-plate: "linear-gradient(160deg, #13261a 0%, #0b1710 100%)"
+      hz-background: "url(\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20800%201200%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%27lg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23a6f03a%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%232b6b0b%27%2F%3E%3C%2FlinearGradient%3E%0A%3ClinearGradient%20id%3D%27paper%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23d9b46a%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238a6a2e%27%2F%3E%3C%2FlinearGradient%3E%0A%3CradialGradient%20id%3D%27ember%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff2b0%27%2F%3E%3Cstop%20offset%3D%27.35%27%20stop-color%3D%27%23ff9a1a%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23d62300%27%2F%3E%3C%2FradialGradient%3E%0A%3Cfilter%20id%3D%27b%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%2710%27%2F%3E%3C%2Ffilter%3E%0A%3Cfilter%20id%3D%27b2%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%2728%27%2F%3E%3C%2Ffilter%3E%0A%3C%2Fdefs%3E%0A%3Cg%20filter%3D%27url%28%23b%29%27%3E%3Cpath%20d%3D%27M347%2C1008%20C300%2C900%20410%2C820%20340%2C720%20S390%2C520%20330%2C400%20S410%2C200%20350%2C40%27%20stroke%3D%27%23dff5df%27%20stroke-opacity%3D%270.16%27%20stroke-width%3D%2716%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M321%2C1008%20C274%2C900%20384%2C820%20314%2C720%20S364%2C520%20304%2C400%20S384%2C200%20324%2C40%27%20stroke%3D%27%23dff5df%27%20stroke-opacity%3D%270.1%27%20stroke-width%3D%2710%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M377%2C1008%20C330%2C900%20440%2C820%20370%2C720%20S420%2C520%20360%2C400%20S440%2C200%20380%2C40%27%20stroke%3D%27%23dff5df%27%20stroke-opacity%3D%270.08%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%27translate%28610%20930%29%20scale%282.3%29%27%20opacity%3D%270.5%27%20filter%3D%27url%28%23b2%29%27%3E%3Cg%20fill%3D%27%237ddc1f%27%3E%3Cpath%20transform%3D%27rotate%280%29%20scale%281%201.0%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%28-30%29%20scale%281%200.86%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%2830%29%20scale%281%200.86%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%28-58%29%20scale%281%200.62%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%2858%29%20scale%281%200.62%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%28-82%29%20scale%281%200.38%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%2882%29%20scale%281%200.38%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20d%3D%27M0%2C0%20L0%2C60%27%20stroke-width%3D%276%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%27translate%28610%20930%29%20scale%282.3%29%27%20opacity%3D%270.30%27%3E%3Cg%20fill%3D%27url%28%23lg%29%27%20stroke%3D%27%23a6f03a%27%20stroke-width%3D%271.2%27%20stroke-opacity%3D%27.7%27%3E%3Cpath%20transform%3D%27rotate%280%29%20scale%281%201.0%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%28-30%29%20scale%281%200.86%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%2830%29%20scale%281%200.86%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%28-58%29%20scale%281%200.62%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%2858%29%20scale%281%200.62%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%28-82%29%20scale%281%200.38%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20transform%3D%27rotate%2882%29%20scale%281%200.38%29%27%20d%3D%27M0%2C0%20C16%2C-28%2018%2C-70%200%2C-120%20C-18%2C-70%20-16%2C-28%200%2C0%20Z%27%2F%3E%3Cpath%20d%3D%27M0%2C0%20L0%2C60%27%20stroke-width%3D%276%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%27translate%2860%201110%29%20rotate%28-20%29%27%20opacity%3D%270.85%27%3E%0A%20%20%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%27292%27%20height%3D%2730%27%20rx%3D%2714%27%20fill%3D%27url%28%23paper%29%27%2F%3E%0A%20%20%3Cg%20stroke%3D%27%235b4219%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%273%27%3E%3Cpath%20d%3D%27M30%2C0%20L60%2C30%20M90%2C0%20L120%2C30%20M150%2C0%20L180%2C30%20M210%2C0%20L240%2C30%27%2F%3E%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%27270%27%20y%3D%272%27%20width%3D%2724%27%20height%3D%2726%27%20rx%3D%278%27%20fill%3D%27%237a7a78%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27296%27%20cy%3D%2715%27%20rx%3D%2714%27%20ry%3D%2715%27%20fill%3D%27url%28%23ember%29%27%2F%3E%0A%20%20%3Cellipse%20cx%3D%27300%27%20cy%3D%2715%27%20rx%3D%2730%27%20ry%3D%2728%27%20fill%3D%27%23ff7a1a%27%20opacity%3D%27.45%27%20filter%3D%27url%28%23b%29%27%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E\") center / cover no-repeat fixed, radial-gradient(ellipse 80% 30% at 20% 85%, rgba(125,220,31,0.14) 0%, transparent 100%), linear-gradient(180deg, #0f1f13 0%, #060d07 100%) fixed"
+      primary-color: "#7ddc1f"
+      accent-color: "#a6f03a"
+      accent: "#7ddc1f"
+      dark-primary-color: "#b82e9a"
+      light-primary-color: "#ffa8e8"
+      primary-text-color: "#eaf7e6"
+      secondary-text-color: "#a9c9a6"
+      text-primary-color: "#0a140c"
+      disabled-text-color: "#6c9275"
+      divider-color: "rgba(253, 246, 255, 0.18)"
+      primary-background-color: "#0a140c"
+      secondary-background-color: "#13261a"
+      error-color: "#ff4d5e"
+      warning-color: "#f2d03b"
+      success-color: "#a6f03a"
+      info-color: "#5ad1a5"
+      ha-font-family-body: "\"Trebuchet MS\", \"Verdana\", \"Segoe UI\", sans-serif"
+      primary-font-family: "\"Trebuchet MS\", \"Verdana\", \"Segoe UI\", sans-serif"
+      paper-font-common-base_-_font-family: "\"Trebuchet MS\", \"Verdana\", \"Segoe UI\", sans-serif"
+      paper-font-body1_-_font-family: "\"Trebuchet MS\", \"Verdana\", \"Segoe UI\", sans-serif"
+      lovelace-background: "var(--hz-background)"
+      background-image: "var(--hz-background)"
+      ha-card-background: "linear-gradient(160deg, rgba(19,38,26,0.88) 0%, rgba(11,23,16,0.92) 100%)"
+      card-background-color: "#13261a"
+      ha-card-border-radius: "16px"
+      ha-card-border-width: "1px"
+      ha-card-border-color: "rgba(125, 220, 31, 0.40)"
+      ha-card-box-shadow: "0 8px 18px rgba(0, 0, 0, 0.6)"
+      ha-card-header-color: "#eaf7e6"
+      ha-card-header-font-size: "16px"
+      ha-card-header-font-family: "Impact, \"Arial Narrow Bold\", \"Arial Black\", sans-serif"
+      ha-heading-card-title-color: "#eaf7e6"
+      ha-heading-card-title-font-size: "16px"
+      ha-heading-card-title-font-weight: "700"
+      ha-heading-card-subtitle-color: "#a9c9a6"
+      mdc-theme-surface: "#13261a"
+      ha-dialog-surface-background: "#13261a"
+      ha-dialog-border-radius: "16px"
+      mdc-theme-primary: "#7ddc1f"
+      mdc-theme-on-primary: "#0a140c"
+      mdc-theme-text-primary-on-background: "#eaf7e6"
+      app-header-background-color: "#08110a"
+      app-header-text-color: "#eaf7e6"
+      app-header-selection-bar-color: "#ff7a1a"
+      app-header-edit-background-color: "#521345"
+      sidebar-background-color: "#08110a"
+      sidebar-text-color: "#a9c9a6"
+      sidebar-icon-color: "#7fa882"
+      sidebar-selected-text-color: "#ffffff"
+      sidebar-selected-icon-color: "#a6f03a"
+      sidebar-selected-background-color: "rgba(255, 106, 213, 0.30)"
+      sidebar-menu-button-text-color: "#eaf7e6"
+      input-fill-color: "rgba(255, 255, 255, 0.07)"
+      mdc-text-field-fill-color: "rgba(255, 255, 255, 0.07)"
+      input-ink-color: "#eaf7e6"
+      input-label-ink-color: "#a9c9a6"
+      code-editor-background-color: "#08110a"
+      switch-checked-color: "#a6f03a"
+      switch-checked-button-color: "#f4ffd0"
+      switch-checked-track-color: "#3d7a0b"
+      switch-unchecked-button-color: "#aea3cb"
+      switch-unchecked-track-color: "#1b3a25"
+      slider-color: "#7ddc1f"
+      slider-track-color: "rgba(253, 246, 255, 0.22)"
+      state-icon-color: "#a9c9a6"
+      state-active-color: "#7ddc1f"
+      state-inactive-color: "#7fa882"
+      state-unavailable-color: "#3f6a4a"
+      state-light-active-color: "#ff7a1a"
+      state-switch-active-color: "#ff7a1a"
+      state-input_boolean-active-color: "#9b6bff"
+      state-fan-active-color: "#c9863f"
+      state-media_player-active-color: "#9b6bff"
+      state-lock-locked-color: "#a6f03a"
+      state-lock-unlocked-color: "#ff4d5e"
+      state-lock-jammed-color: "#ff4d5e"
+      state-lock-open-color: "#ff4d5e"
+      state-lock-opening-color: "#ff7a1a"
+      state-lock-unlocking-color: "#ff7a1a"
+      state-lock-locking-color: "#ff7a1a"
+      state-cover-open-color: "#ff7a1a"
+      state-cover-closed-color: "#a6f03a"
+      state-cover-opening-color: "#f2d03b"
+      state-cover-closing-color: "#f2d03b"
+      state-binary_sensor-door-on-color: "#ff4d5e"
+      state-binary_sensor-door-off-color: "#a6f03a"
+      state-binary_sensor-window-on-color: "#ff4d5e"
+      state-binary_sensor-window-off-color: "#a6f03a"
+      state-binary_sensor-motion-on-color: "#f2d03b"
+      state-binary_sensor-occupancy-on-color: "#f2d03b"
+      state-alarm_control_panel-disarmed-color: "#a6f03a"
+      state-alarm_control_panel-armed_home-color: "#5ad1a5"
+      state-alarm_control_panel-armed_away-color: "#5ad1a5"
+      state-alarm_control_panel-armed_night-color: "#5ad1a5"
+      state-alarm_control_panel-arming-color: "#ff7a1a"
+      state-alarm_control_panel-pending-color: "#ff7a1a"
+      state-alarm_control_panel-triggered-color: "#ff4d5e"
+      state-person-home-color: "#a6f03a"
+      state-person-not_home-color: "#7fa882"
+      state-device_tracker-home-color: "#a6f03a"
+      state-climate-heat-color: "#4da3ff"
+      state-climate-cool-color: "#ff7a1a"
+      state-climate-auto-color: "#f2d03b"
+      state-climate-heat_cool-color: "#9b6bff"
+      state-climate-fan_only-color: "#5ad1a5"
+      state-climate-dry-color: "#f2d03b"
+      state-climate-idle-color: "#7fa882"
+      state-sun-above_horizon-color: "#f2d03b"
+      state-sun-below_horizon-color: "#9b6bff"
+      ha-color-fill-primary-quiet-resting: "color-mix(in srgb, #7ddc1f 35%, transparent)"
+      ha-color-fill-primary-quiet-hover: "color-mix(in srgb, #7ddc1f 48%, transparent)"
+      ha-color-fill-primary-quiet-active: "color-mix(in srgb, #7ddc1f 35%, transparent)"
+      ha-color-fill-primary-normal-resting: "color-mix(in srgb, #7ddc1f 48%, transparent)"
+      ha-color-fill-primary-normal-hover: "color-mix(in srgb, #7ddc1f 60%, transparent)"
+      ha-color-fill-primary-normal-active: "color-mix(in srgb, #7ddc1f 48%, transparent)"
+      ha-color-on-primary-quiet: "#ffffff"
+      ha-color-on-primary-normal: "#ffffff"
+      ha-color-border-primary-quiet: "color-mix(in srgb, #7ddc1f 55%, transparent)"
+      ha-color-border-primary-normal: "color-mix(in srgb, #7ddc1f 75%, transparent)"
+      ha-color-fill-neutral-quiet-resting: "color-mix(in srgb, #ffffff 4%, transparent)"
+      ha-color-fill-neutral-quiet-hover: "color-mix(in srgb, #ffffff 10%, transparent)"
+      ha-color-fill-neutral-quiet-active: "color-mix(in srgb, #ffffff 7%, transparent)"
+      ha-color-fill-neutral-normal-resting: "color-mix(in srgb, #ffffff 10%, transparent)"
+      ha-color-fill-neutral-normal-hover: "color-mix(in srgb, #ffffff 16%, transparent)"
+      ha-color-fill-neutral-normal-active: "color-mix(in srgb, #ffffff 12%, transparent)"
+      ha-color-on-neutral-quiet: "#a9c9a6"
+      ha-color-on-neutral-normal: "#a9c9a6"
+      ha-color-border-neutral-quiet: "color-mix(in srgb, #ffffff 14%, transparent)"
+      ha-color-border-neutral-normal: "color-mix(in srgb, #ffffff 28%, transparent)"
+      ha-color-surface-default: "#13261a"
+      ha-color-surface-low: "#0a140c"
+      ha-color-on-surface-default: "#eaf7e6"
+      ha-color-text-primary: "#eaf7e6"
+      ha-color-text-secondary: "#a9c9a6"
+      ha-color-text-link: "#ffa8e8"
+      ha-color-form-background: "rgba(255, 255, 255, 0.07)"
+      ha-color-form-background-hover: "rgba(255, 255, 255, 0.11)"
+      ha-color-form-background-disabled: "rgba(255, 255, 255, 0.03)"
+      ha-color-text-disabled: "#6c9275"
+      dialog-backdrop-filter: "none"
+      ha-color-primary-05: "#0f2a05"
+      ha-color-primary-10: "#1c4a08"
+      ha-color-primary-20: "#2b6b0b"
+      ha-color-primary-30: "#3d8f10"
+      ha-color-primary-40: "#55b315"
+      ha-color-primary-50: "#7ddc1f"
+      ha-color-primary-60: "#96e84a"
+      ha-color-primary-70: "#b0f175"
+      ha-color-primary-80: "#cbf7a3"
+      ha-color-primary-90: "#e3fbcc"
+      ha-color-primary-95: "#f3fde8"
+      ha-color-neutral-05: "#040a05"
+      ha-color-neutral-10: "#08110a"
+      ha-color-neutral-20: "#0a140c"
+      ha-color-neutral-30: "#13261a"
+      ha-color-neutral-40: "#1b3a25"
+      ha-color-neutral-50: "#27533a"
+      ha-color-neutral-60: "#3f7a55"
+      ha-color-neutral-70: "#6c9275"
+      ha-color-neutral-80: "#a9c9a6"
+      ha-color-neutral-90: "#d6e8d2"
+      ha-color-neutral-95: "#f0f8ee"
+      clear-background-color: "#0a140c"
+      text-light-primary-color: "#eaf7e6"
+      outline-color: "rgba(253, 246, 255, 0.32)"
+      scrollbar-thumb-color: "#2d5a3c"
+      ha-section-title-color: "#eaf7e6"
+      app-header-edit-text-color: "#eaf7e6"
+      sidebar-menu-button-background-color: "transparent"
+      sidebar-border-color: "rgba(253, 246, 255, 0.32)"
+      state-icon-unavailable-color: "#3f6a4a"
+      state-on-color: "#7ddc1f"
+      state-off-color: "#7fa882"
+      state-light-inactive-color: "#7fa882"
+      state-icon-active-color: "#7ddc1f"
+      paper-item-icon-color: "#7fa882"
+      state-climate-off-color: "#7fa882"
+      state-update-active-color: "#f2d03b"
+      state-fan-inactive-color: "#7fa882"
+      red-color: "#ff4d5e"
+      pink-color: "#7ddc1f"
+      purple-color: "#9b6bff"
+      deep-purple-color: "#8a63e6"
+      indigo-color: "#6a7dff"
+      blue-color: "#4da3ff"
+      light-blue-color: "#8fc4ff"
+      cyan-color: "#5ad1a5"
+      teal-color: "#2fd9b0"
+      green-color: "#a6f03a"
+      light-green-color: "#8dff9c"
+      lime-color: "#a6f03a"
+      yellow-color: "#f2d03b"
+      amber-color: "#f2d03b"
+      orange-color: "#ff7a1a"
+      deep-orange-color: "#ff6a3d"
+      brown-color: "#c9863f"
+      light-grey-color: "#a9c9a6"
+      grey-color: "#7fa882"
+      dark-grey-color: "#27533a"
+      blue-grey-color: "#7fa882"
+      disabled-color: "#3f6a4a"
+      switch-unchecked-color: "#7fa882"
+      slider-secondary-color: "rgba(255, 106, 213, 0.30)"
+      slider-bar-color: "rgba(255, 106, 213, 0.30)"
+      paper-slider-knob-color: "#7ddc1f"
+      paper-slider-active-color: "#7ddc1f"
+      paper-slider-container-color: "#13261a"
+      control-slider-color: "#7ddc1f"
+      control-slider-background: "#13261a"
+      control-slider-background-opacity: "1"
+      control-select-color: "#7ddc1f"
+      control-select-background: "#13261a"
+      control-select-background-opacity: "1"
+      control-button-background-color: "#13261a"
+      control-button-icon-color: "#a9c9a6"
+      control-button-focused-icon-color: "#eaf7e6"
+      mdc-ripple-color: "#7ddc1f"
+      mdc-checkbox-unchecked-color: "#a9c9a6"
+      mdc-radio-unchecked-color: "#a9c9a6"
+      mdc-button-outline-color: "rgba(253, 246, 255, 0.32)"
+      wa-form-control-background-color: "rgba(255, 255, 255, 0.07)"
+      wa-form-control-border-color: "rgba(253, 246, 255, 0.32)"
+      wa-form-control-value-color: "#eaf7e6"
+      wa-form-control-placeholder-color: "#a9c9a6"
+      wa-focus-ring-color: "#7ddc1f"
+      md-sys-color-surface: "#13261a"
+      md-sys-color-surface-dim: "#13261a"
+      md-sys-color-surface-bright: "#27533a"
+      md-sys-color-surface-container-lowest: "#13261a"
+      md-sys-color-surface-container-low: "#13261a"
+      md-sys-color-surface-container: "#1b3a25"
+      md-sys-color-surface-container-high: "#1b3a25"
+      md-sys-color-surface-container-highest: "#27533a"
+      md-sys-color-surface-variant: "#1b3a25"
+      md-sys-color-on-surface: "#eaf7e6"
+      md-sys-color-on-surface-variant: "#a9c9a6"
+      md-sys-color-primary: "#7ddc1f"
+      md-sys-color-on-primary: "#0a140c"
+      md-sys-color-secondary: "#7ddc1f"
+      md-sys-color-on-secondary: "#0a140c"
+      md-sys-color-primary-container: "rgba(255, 106, 213, 0.35)"
+      md-sys-color-on-primary-container: "#ffa8e8"
+      md-sys-color-secondary-container: "rgba(255, 106, 213, 0.35)"
+      md-sys-color-on-secondary-container: "#ffa8e8"
+      md-sys-color-outline: "rgba(253, 246, 255, 0.32)"
+      md-sys-color-outline-variant: "rgba(253, 246, 255, 0.16)"
+      md-sys-color-background: "#13261a"
+      md-sys-color-on-background: "#eaf7e6"
+      md-menu-container-color: "#13261a"
+      md-list-container-color: "#13261a"
+      md-list-item-label-text-color: "#eaf7e6"
+      md-list-item-supporting-text-color: "#a9c9a6"
+      mdc-dialog-scrim-color: "rgba(7, 5, 26, 0.84)"
+      more-info-header-background: "#1b3a25"
+      paper-dialog-background-color: "#13261a"
+      ha-badge-background-color: "#13261a"
+      ha-badge-border-color: "rgba(253, 246, 255, 0.32)"
+      ha-assist-chip-filled-container-color: "#27533a"
+      chip-background-color: "#27533a"
+      label-badge-background-color: "#13261a"
+      label-badge-text-color: "#eaf7e6"
+      label-badge-red: "#ff4d5e"
+      label-badge-blue: "#4da3ff"
+      label-badge-green: "#a6f03a"
+      label-badge-yellow: "#f2d03b"
+      label-badge-grey: "#7fa882"
+      table-header-background-color: "#1b3a25"
+      table-row-background-color: "#13261a"
+      table-row-alternative-background-color: "#1b3a25"
+      data-table-background-color: "#13261a"
+      codemirror-property: "#ffa8e8"
+      codemirror-keyword: "#7ddc1f"
+      codemirror-string: "#eaf7e6"
+      codemirror-number: "#4da3ff"
+      codemirror-comment: "#7fa882"
+      history-unknown-color: "#13261a"
+      history-unavailable-color: "#1b3a25"
+      energy-grid-consumption-color: "#5ad1a5"
+      energy-grid-return-color: "#a6f03a"
+      energy-solar-color: "#f2d03b"
+      energy-battery-in-color: "#7ddc1f"
+      energy-battery-out-color: "#7ddc1f"
+      energy-gas-color: "#5ad1a5"
+      energy-water-color: "#4da3ff"
+      energy-non-fossil-color: "#a6f03a"
+      gauge-color-green: "#a6f03a"
+      graph-color-1: "#7ddc1f"
+      graph-color-2: "#a6f03a"
+      graph-color-3: "#5ad1a5"
+      graph-color-4: "#f2d03b"
+      graph-color-5: "#ff7a1a"
+      graph-color-6: "#9b6bff"
+      graph-color-7: "#ff4d5e"
+      graph-color-8: "#eaf7e6"
+    light: *af
+
+  card-mod-theme: Four Twenty
+  card-mod-card: |
+    {%- set c = config if config is defined else {} -%}
+    {%- set bp_ty = c.type | default('') -%}
+    {%- set cm = c.card_mod if (c.card_mod is defined and c.card_mod is mapping) else {} -%}
+    {%- set cls = cm.get('class', '') | string -%}
+    {#- Mischief switch: always on, or only on April 1st. Per card, card_mod: {class: sane} opts out. Globally: hz-tilt: "0". -#}
+    {%- set mischief = (false) and ('sane' not in cls) -%}
+    {%- set stickers = ["IT'S 4:20 SOMEWHERE", "PUFF PUFF PASS", "MUNCHIES MODE: ON", "STAY LIFTED", "THE COUCH IS CALLING", "SMOKE 'EM IF YOU GOT 'EM", "NO ASHES, NO PROBLEM", "WAKE & BAKE", "ROLL ONE FOR LATER", "COUGH AT OWN RISK", "HIGH AVAILABILITY (CLUSTER)", "GREEN LIGHT DISTRICT", "CHILL: 100%", "WHO ATE ALL THE SNACKS?"] -%}
+    {%- set pal = ['#7ddc1f', '#a6f03a', '#5ad1a5', '#f2d03b', '#ff7a1a', '#9b6bff'] -%}
+    {#- every number below is derived from the card's own config, so each card is off in its own way and stays put -#}
+    {%- set h = (c | string | length) -%}
+    {%- set ang = (((h * 7) % 13) - 6) * 0.3 -%}
+    {%- set dx = ((h % 5) - 2) -%}
+    {%- set dy = (((h * 3) % 5) - 2) -%}
+    {%- set ns = namespace(outer=false) -%}
+    {%- if c.custom_fields is defined and c.custom_fields is mapping -%}
+    {%- for k, v in c.custom_fields.items() -%}
+    {%- if v is mapping and v.card is defined -%}{%- set ns.outer = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- endif -%}
+    {%- set inner_btn = ('flat' in cls) or ('plate' not in cls and ((bp_ty == 'custom:button-card' and not ns.outer) or bp_ty == 'markdown')) -%}
+    {%- if 'blueprint' in cls and bp_ty == 'picture-elements' and c.image is defined and c.image is string %}
+    {#- Lighting floor plan: hide the image, paint its alpha stencil in highlighter colours, keep icons on top -#}
+    hui-image { opacity: 0; }
+    #root { position: relative; }
+    #root::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hz-blueprint-line);
+      -webkit-mask: url("{{ c.image }}") center / 100% 100% no-repeat;
+      mask: url("{{ c.image }}") center / 100% 100% no-repeat;
+      pointer-events: none;
+    }
+    hui-state-icon-element, hui-icon-element { --mdc-icon-size: clamp(20px, 6.2vw, 34px) !important; }
+    {%- endif %}
+
+    @keyframes hz-shiver {
+      0%, 93%, 100% { transform: translate(calc(var(--hz-x) * var(--hz-tilt, 1)), calc(var(--hz-y) * var(--hz-tilt, 1))) rotate(calc(var(--hz-a) * var(--hz-tilt, 1))); }
+      94%           { transform: translate(calc(var(--hz-x) * var(--hz-tilt, 1) * -2), calc(var(--hz-y) * var(--hz-tilt, 1))) rotate(calc(var(--hz-a) * var(--hz-tilt, 1) * -2)); }
+      96%           { transform: translate(calc(var(--hz-x) * var(--hz-tilt, 1) * 2), calc(var(--hz-y) * var(--hz-tilt, 1) * -2)) rotate(calc(var(--hz-a) * var(--hz-tilt, 1) * 2.5)); }
+      98%           { transform: translate(calc(var(--hz-x) * var(--hz-tilt, 1)), calc(var(--hz-y) * var(--hz-tilt, 1))) rotate(calc(var(--hz-a) * var(--hz-tilt, 1) * -1)); }
+    }
+
+    {%- if inner_btn %}
+    {#- Buttons inside a panel: no border, no shadow; just a couple of pixels off -#}
+    ha-card {
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      font-family: var(--hz-font);
+    {%- if mischief %}
+      --hz-a: {{ (ang * 0.4) | round(2) }}deg;
+      --hz-x: {{ (dx * 0.6) | round(1) }}px;
+      --hz-y: {{ (dy * 0.6) | round(1) }}px;
+      transform: translate(calc(var(--hz-x) * var(--hz-tilt, 1)), calc(var(--hz-y) * var(--hz-tilt, 1))) rotate(calc(var(--hz-a) * var(--hz-tilt, 1)));
+    {%- endif %}
+    }
+    {%- else %}
+    /* ---------- panels: crooked, each in its own colour ---------- */
+    ha-card {
+      position: relative;
+      overflow: hidden;
+      font-family: var(--hz-font);
+    {%- if mischief %}
+      {%- set k = 0.4 if bp_ty == 'picture-elements' else 1 %}
+      --hz-a: {{ (ang * k) | round(2) }}deg;
+      --hz-x: {{ (dx * k) | round(1) }}px;
+      --hz-y: {{ (dy * k) | round(1) }}px;
+      border: 2px solid {{ pal[h % 6] }} !important;
+      transform: translate(calc(var(--hz-x) * var(--hz-tilt, 1)), calc(var(--hz-y) * var(--hz-tilt, 1))) rotate(calc(var(--hz-a) * var(--hz-tilt, 1)));
+      transition: transform .18s ease;
+      animation: hz-shiver var(--hz-shiver, 17s) steps(1) infinite;
+      animation-delay: -{{ h % 17 }}s;
+    {%- endif %}
+    }
+    {%- if mischief %}
+    /* hover: the card dodges to the other side */
+    ha-card:hover {
+      transform: translate(calc(var(--hz-x) * var(--hz-tilt, 1) * -1), calc(var(--hz-y) * var(--hz-tilt, 1) * -1)) rotate(calc(var(--hz-a) * var(--hz-tilt, 1) * -1.5));
+    }
+    {%- if false %}
+    /* a sticky note with a not-quite-reassuring message */
+    ha-card::after {
+      content: "{{ stickers[(h * 5) % (stickers | length)] }}";
+      display: var(--hz-sign-display, block);
+      position: absolute;
+      {{ 'left: 8px;' if h % 2 == 0 else 'right: 8px;' }} bottom: 6px;
+      padding: 3px 7px;
+      font: 700 10px/1.1 var(--hz-font);
+      color: #0a140c;
+      background: #a6f03a;
+      box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.35);
+      transform: rotate({{ 3 if h % 2 == 0 else -3 }}deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+    {%- endif %}
+    {%- endif %}
+    {%- endif %}
+
+    {%- if false %}
+    ha-card::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 7px;
+      background: linear-gradient(180deg, #2b6b0b 0%, #7ddc1f 50%, #a6f03a 100%);
+      z-index: 2; pointer-events: none;
+    }
+    {%- endif %}
+    /* ---------- headings: joke fonts, and now and then upside down ---------- */
+    :host(.type-heading) .content:not(.subtitle),
+    :host .card-header {
+      display: inline-block;
+      font-family: var(--hz-font-head);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 700;
+      color: var(--primary-text-color);
+      text-shadow: 2px 2px 0 {{ pal[(h + 2) % 6] }}, 4px 4px 0 rgba(0, 0, 0, 0.45);
+    {%- if mischief and h % 9 == 99 %}
+      transform: rotate(180deg);
+    {%- endif %}
+    }
+    :host(.type-heading) .container:has(.content.title)::after {
+      content: "";
+      order: 1;
+      flex: 1 1 24px;
+      height: 6px;
+      background: linear-gradient(90deg, #2b6b0b 0%, #7ddc1f 50%, #a6f03a 100%);
+      border-radius: 3px;
+    }
+    :host(.type-heading) .badges { order: 2; }
+
+    /* ---------- TILE: glow follows the live state colour ---------- */
+    :host(.type-tile) ha-tile-icon {
+      filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tile-color) 70%, transparent));
+    }
+    @keyframes hz-alarm {
+      0%, 100% { box-shadow: 0 0 6px color-mix(in srgb, var(--tile-color) 35%, transparent); }
+      50%      { box-shadow: 0 0 22px color-mix(in srgb, var(--tile-color) 85%, transparent); }
+    }
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="unlocked"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="jammed"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="cover"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="alarm_control_panel"][data-state="triggered"]) {
+      animation: hz-alarm 1.2s ease-in-out infinite;
+    }
+
+    /* ember: anything switched on glows like the end of a joint */
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-state="on"]) {
+      box-shadow: 0 0 14px color-mix(in srgb, #ff7a1a 45%, transparent), inset 0 0 18px color-mix(in srgb, #ff7a1a 14%, transparent);
+    }
+    /* ---------- THERMOSTAT + WEATHER ---------- */
+    :host(.type-thermostat) .title { font-family: var(--hz-font-head); text-transform: uppercase; letter-spacing: .08em; }
+    :host(.type-weather-forecast) .temp-attribute .temp { font-family: var(--hz-font-head); text-shadow: 2px 2px 0 #ff6ad5; }

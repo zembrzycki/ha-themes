@@ -1,0 +1,423 @@
+# =====================================================================
+#  TERMINATOR - self-contained Home Assistant theme  (v1)
+#  File:   /config/themes/terminator.yaml
+#  Look:   liquid chrome on brushed gunmetal, riveted plates, black + red
+#          laser/HUD accents, debossed-chrome headings (poster-style type).
+#  Needs:  card-mod (HACS) for the plates' laser edge, chrome headings, tile
+#          glow and the Lighting floor-plan recolour. Without it you still get
+#          every colour, the metal cards and the background.
+#  Applies in Dark AND Light profile modes (same values in both).
+#  Knobs:  tm-shimmer (heading sweep speed), tm-blueprint-line, tm-metal.
+#  After saving: frontend.reload_themes, then hard-refresh the browser.
+#  Floor plan: picture-elements card with card_mod: { class: blueprint }.
+# =====================================================================
+Terminator:
+  modes:
+    dark: &tm
+      tm-red: "#e0150b"
+      tm-red-hot: "#ff3322"
+      tm-red-dark: "#7d0b06"
+      tm-black: "#07080a"
+      tm-gunmetal: "#0e1114"
+      tm-steel: "#2c3238"
+      tm-chrome: "#9ba5ae"
+      tm-chrome-hi: "#d5dce2"
+      tm-white: "#f4f7fa"
+      tm-ice: "#6fa3c7"
+      tm-blueprint-line: "#ff3322"
+      tm-shimmer: "7s"
+      tm-font: "\"Eurostile\", \"Microgramma\", \"Bank Gothic\", \"Agency FB\", \"Arial Narrow\", \"Helvetica Neue\", Roboto, sans-serif"
+      tm-metal: "radial-gradient(circle 2.5px at 10px 10px, #d5dce2 0%, #59626b 65%, transparent 100%), radial-gradient(circle 2.5px at calc(100% - 10px) 10px, #d5dce2 0%, #59626b 65%, transparent 100%), radial-gradient(circle 2.5px at 10px calc(100% - 10px), #d5dce2 0%, #59626b 65%, transparent 100%), radial-gradient(circle 2.5px at calc(100% - 10px) calc(100% - 10px), #d5dce2 0%, #59626b 65%, transparent 100%), repeating-linear-gradient(90deg, rgba(255,255,255,0.028) 0px, rgba(255,255,255,0.028) 1px, transparent 1px, transparent 3px), linear-gradient(135deg, #3b434b 0%, #1e2328 30%, #2d343b 55%, #14171a 100%)"
+      tm-background: "linear-gradient(115deg, transparent 0%, transparent 61.8%, rgba(255,34,18,0.16) 62%, transparent 62.4%, transparent 100%), linear-gradient(115deg, transparent 0%, transparent 71.8%, rgba(255,34,18,0.09) 72%, transparent 72.3%, transparent 100%), linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(125,11,6,0.30) 100%), repeating-linear-gradient(0deg, rgba(255,255,255,0.016) 0px, rgba(255,255,255,0.016) 1px, transparent 1px, transparent 4px), linear-gradient(160deg, #0a0c0f 0%, #171b20 45%, #07080a 100%) fixed"
+      primary-color: "#e0150b"
+      accent-color: "#d5dce2"
+      accent: "#ff3322"
+      dark-primary-color: "#7d0b06"
+      light-primary-color: "#ff6a5c"
+      primary-text-color: "#e4e9ed"
+      secondary-text-color: "#9ba5ae"
+      text-primary-color: "#ffffff"
+      disabled-text-color: "#59626b"
+      divider-color: "rgba(213, 220, 226, 0.14)"
+      primary-background-color: "#07080a"
+      secondary-background-color: "#1b1f24"
+      error-color: "#ff3322"
+      warning-color: "#e0a82a"
+      success-color: "#6fbf8a"
+      info-color: "#6fa3c7"
+      ha-font-family-body: "\"Eurostile\", \"Microgramma\", \"Bank Gothic\", \"Agency FB\", \"Arial Narrow\", \"Helvetica Neue\", Roboto, sans-serif"
+      primary-font-family: "\"Eurostile\", \"Microgramma\", \"Bank Gothic\", \"Agency FB\", \"Arial Narrow\", \"Helvetica Neue\", Roboto, sans-serif"
+      paper-font-common-base_-_font-family: "\"Eurostile\", \"Microgramma\", \"Bank Gothic\", \"Agency FB\", \"Arial Narrow\", \"Helvetica Neue\", Roboto, sans-serif"
+      paper-font-body1_-_font-family: "\"Eurostile\", \"Microgramma\", \"Bank Gothic\", \"Agency FB\", \"Arial Narrow\", \"Helvetica Neue\", Roboto, sans-serif"
+      lovelace-background: "var(--tm-background)"
+      background-image: "var(--tm-background)"
+      ha-card-background: "var(--tm-metal)"
+      card-background-color: "#1b1f24"
+      ha-card-border-radius: "4px"
+      ha-card-border-width: "1px"
+      ha-card-border-color: "rgba(213, 220, 226, 0.30)"
+      ha-card-box-shadow: "0 10px 22px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.65)"
+      ha-card-header-color: "#d5dce2"
+      ha-card-header-font-size: "15px"
+      ha-card-header-font-family: "\"Eurostile\", \"Microgramma\", \"Bank Gothic\", \"Agency FB\", \"Arial Narrow\", \"Helvetica Neue\", Roboto, sans-serif"
+      ha-heading-card-title-color: "#d5dce2"
+      ha-heading-card-title-font-size: "14px"
+      ha-heading-card-title-font-weight: "800"
+      ha-heading-card-subtitle-color: "#9ba5ae"
+      mdc-theme-surface: "#1b1f24"
+      ha-dialog-surface-background: "#1b1f24"
+      ha-dialog-border-radius: "6px"
+      mdc-theme-primary: "#ff3322"
+      mdc-theme-on-primary: "#ffffff"
+      mdc-theme-text-primary-on-background: "#e4e9ed"
+      app-header-background-color: "rgba(7, 8, 10, 0.92)"
+      app-header-text-color: "#e4e9ed"
+      app-header-selection-bar-color: "#ff3322"
+      app-header-edit-background-color: "#3a0a07"
+      sidebar-background-color: "#0a0c0f"
+      sidebar-text-color: "#9ba5ae"
+      sidebar-icon-color: "#7d8a96"
+      sidebar-selected-text-color: "#f4f7fa"
+      sidebar-selected-icon-color: "#ff3322"
+      sidebar-selected-background-color: "rgba(255, 51, 34, 0.14)"
+      sidebar-menu-button-text-color: "#e4e9ed"
+      input-fill-color: "rgba(255, 255, 255, 0.05)"
+      mdc-text-field-fill-color: "rgba(255, 255, 255, 0.05)"
+      input-ink-color: "#e4e9ed"
+      input-label-ink-color: "#9ba5ae"
+      code-editor-background-color: "#0a0c0f"
+      switch-checked-color: "#ff3322"
+      switch-checked-button-color: "#ffffff"
+      switch-checked-track-color: "#7d0b06"
+      switch-unchecked-button-color: "#9ba5ae"
+      switch-unchecked-track-color: "#2a3036"
+      slider-color: "#ff3322"
+      slider-track-color: "rgba(213, 220, 226, 0.22)"
+      state-icon-color: "#9ba5ae"
+      state-active-color: "#ff3322"
+      state-inactive-color: "#6d7780"
+      state-unavailable-color: "#4a525a"
+      state-light-active-color: "#f4f7fa"
+      state-switch-active-color: "#ff3322"
+      state-input_boolean-active-color: "#ff3322"
+      state-fan-active-color: "#d5dce2"
+      state-media_player-active-color: "#d5dce2"
+      state-lock-locked-color: "#d5dce2"
+      state-lock-unlocked-color: "#ff3322"
+      state-lock-jammed-color: "#ff3322"
+      state-lock-open-color: "#ff3322"
+      state-lock-opening-color: "#e0a82a"
+      state-lock-unlocking-color: "#e0a82a"
+      state-lock-locking-color: "#e0a82a"
+      state-cover-open-color: "#ff3322"
+      state-cover-closed-color: "#d5dce2"
+      state-cover-opening-color: "#e0a82a"
+      state-cover-closing-color: "#e0a82a"
+      state-binary_sensor-door-on-color: "#ff3322"
+      state-binary_sensor-door-off-color: "#d5dce2"
+      state-binary_sensor-window-on-color: "#ff3322"
+      state-binary_sensor-window-off-color: "#d5dce2"
+      state-binary_sensor-motion-on-color: "#ff3322"
+      state-binary_sensor-occupancy-on-color: "#ff3322"
+      state-alarm_control_panel-disarmed-color: "#d5dce2"
+      state-alarm_control_panel-armed_home-color: "#e0150b"
+      state-alarm_control_panel-armed_away-color: "#e0150b"
+      state-alarm_control_panel-armed_night-color: "#e0150b"
+      state-alarm_control_panel-arming-color: "#e0a82a"
+      state-alarm_control_panel-pending-color: "#e0a82a"
+      state-alarm_control_panel-triggered-color: "#ff3322"
+      state-person-home-color: "#d5dce2"
+      state-person-not_home-color: "#6d7780"
+      state-device_tracker-home-color: "#d5dce2"
+      state-climate-heat-color: "#ff3322"
+      state-climate-cool-color: "#6fa3c7"
+      state-climate-auto-color: "#d5dce2"
+      state-climate-heat_cool-color: "#d5dce2"
+      state-climate-fan_only-color: "#9ba5ae"
+      state-climate-dry-color: "#e0a82a"
+      state-climate-idle-color: "#6d7780"
+      state-sun-above_horizon-color: "#f4f7fa"
+      state-sun-below_horizon-color: "#6d7780"
+      ha-color-fill-primary-quiet-resting: "color-mix(in srgb, #ff3322 18%, transparent)"
+      ha-color-fill-primary-quiet-hover: "color-mix(in srgb, #ff3322 28%, transparent)"
+      ha-color-fill-primary-quiet-active: "color-mix(in srgb, #ff3322 18%, transparent)"
+      ha-color-fill-primary-normal-resting: "color-mix(in srgb, #ff3322 28%, transparent)"
+      ha-color-fill-primary-normal-hover: "color-mix(in srgb, #ff3322 36%, transparent)"
+      ha-color-fill-primary-normal-active: "color-mix(in srgb, #ff3322 28%, transparent)"
+      ha-color-on-primary-quiet: "#ff6a5c"
+      ha-color-on-primary-normal: "#f4f7fa"
+      ha-color-border-primary-quiet: "color-mix(in srgb, #ff3322 45%, transparent)"
+      ha-color-border-primary-normal: "color-mix(in srgb, #ff3322 65%, transparent)"
+      ha-color-fill-neutral-quiet-resting: "color-mix(in srgb, #d5dce2 4%, transparent)"
+      ha-color-fill-neutral-quiet-hover: "color-mix(in srgb, #d5dce2 9%, transparent)"
+      ha-color-fill-neutral-quiet-active: "color-mix(in srgb, #d5dce2 6%, transparent)"
+      ha-color-fill-neutral-normal-resting: "color-mix(in srgb, #d5dce2 10%, transparent)"
+      ha-color-fill-neutral-normal-hover: "color-mix(in srgb, #d5dce2 16%, transparent)"
+      ha-color-fill-neutral-normal-active: "color-mix(in srgb, #d5dce2 12%, transparent)"
+      ha-color-on-neutral-quiet: "#9ba5ae"
+      ha-color-on-neutral-normal: "#9ba5ae"
+      ha-color-border-neutral-quiet: "color-mix(in srgb, #d5dce2 14%, transparent)"
+      ha-color-border-neutral-normal: "color-mix(in srgb, #d5dce2 28%, transparent)"
+      ha-color-surface-default: "#1b1f24"
+      ha-color-surface-low: "#07080a"
+      ha-color-on-surface-default: "#e4e9ed"
+      ha-color-text-primary: "#e4e9ed"
+      ha-color-text-secondary: "#9ba5ae"
+      ha-color-text-link: "#ff6a5c"
+      ha-color-form-background: "rgba(255, 255, 255, 0.05)"
+      ha-color-form-background-hover: "rgba(255, 255, 255, 0.08)"
+      ha-color-form-background-disabled: "rgba(255, 255, 255, 0.02)"
+      ha-color-text-disabled: "#59626b"
+      dialog-backdrop-filter: "none"
+      ha-color-primary-05: "#1c0300"
+      ha-color-primary-10: "#3a0603"
+      ha-color-primary-20: "#6b0a05"
+      ha-color-primary-30: "#9a0f08"
+      ha-color-primary-40: "#c7130a"
+      ha-color-primary-50: "#e0150b"
+      ha-color-primary-60: "#ff3322"
+      ha-color-primary-70: "#ff6a5c"
+      ha-color-primary-80: "#ff9d93"
+      ha-color-primary-90: "#ffd0cb"
+      ha-color-primary-95: "#fff0ee"
+      ha-color-neutral-05: "#050607"
+      ha-color-neutral-10: "#0c0e11"
+      ha-color-neutral-20: "#14171b"
+      ha-color-neutral-30: "#1d2126"
+      ha-color-neutral-40: "#2c3238"
+      ha-color-neutral-50: "#3f474e"
+      ha-color-neutral-60: "#59626b"
+      ha-color-neutral-70: "#838d96"
+      ha-color-neutral-80: "#aab3bb"
+      ha-color-neutral-90: "#d2d8dd"
+      ha-color-neutral-95: "#eceff2"
+      clear-background-color: "#07080a"
+      text-light-primary-color: "#e4e9ed"
+      outline-color: "rgba(213, 220, 226, 0.28)"
+      scrollbar-thumb-color: "#4a525a"
+      ha-section-title-color: "#e4e9ed"
+      app-header-edit-text-color: "#e4e9ed"
+      sidebar-menu-button-background-color: "transparent"
+      sidebar-border-color: "rgba(213, 220, 226, 0.28)"
+      state-icon-unavailable-color: "#4a525a"
+      state-on-color: "#ff3322"
+      state-off-color: "#6d7780"
+      state-light-inactive-color: "#6d7780"
+      state-icon-active-color: "#ff3322"
+      paper-item-icon-color: "#6d7780"
+      state-climate-off-color: "#6d7780"
+      state-update-active-color: "#e0a82a"
+      state-fan-inactive-color: "#6d7780"
+      red-color: "#ff3322"
+      pink-color: "#d9626e"
+      purple-color: "#8a7f9c"
+      deep-purple-color: "#6b6280"
+      indigo-color: "#6f86a8"
+      blue-color: "#5f7b92"
+      light-blue-color: "#8fb0c9"
+      cyan-color: "#7fb3c4"
+      teal-color: "#6fa39a"
+      green-color: "#6fbf8a"
+      light-green-color: "#8fb08a"
+      lime-color: "#b0b86a"
+      yellow-color: "#d9b94a"
+      amber-color: "#e0a82a"
+      orange-color: "#e0702a"
+      deep-orange-color: "#e0150b"
+      brown-color: "#7a5a44"
+      light-grey-color: "#9ba5ae"
+      grey-color: "#6d7780"
+      dark-grey-color: "#2c3238"
+      blue-grey-color: "#6d7780"
+      disabled-color: "#4a525a"
+      switch-unchecked-color: "#6d7780"
+      slider-secondary-color: "rgba(255, 51, 34, 0.30)"
+      slider-bar-color: "rgba(255, 51, 34, 0.30)"
+      paper-slider-knob-color: "#ff3322"
+      paper-slider-active-color: "#ff3322"
+      paper-slider-container-color: "#2a3036"
+      control-slider-color: "#ff3322"
+      control-slider-background: "#2a3036"
+      control-slider-background-opacity: "1"
+      control-select-color: "#ff3322"
+      control-select-background: "#2a3036"
+      control-select-background-opacity: "1"
+      control-button-background-color: "#2a3036"
+      control-button-icon-color: "#9ba5ae"
+      control-button-focused-icon-color: "#e4e9ed"
+      mdc-ripple-color: "#ff3322"
+      mdc-checkbox-unchecked-color: "#9ba5ae"
+      mdc-radio-unchecked-color: "#9ba5ae"
+      mdc-button-outline-color: "rgba(213, 220, 226, 0.28)"
+      wa-form-control-background-color: "rgba(255, 255, 255, 0.05)"
+      wa-form-control-border-color: "rgba(213, 220, 226, 0.28)"
+      wa-form-control-value-color: "#e4e9ed"
+      wa-form-control-placeholder-color: "#9ba5ae"
+      wa-focus-ring-color: "#ff3322"
+      md-sys-color-surface: "#1b1f24"
+      md-sys-color-surface-dim: "#1b1f24"
+      md-sys-color-surface-bright: "#2c3238"
+      md-sys-color-surface-container-lowest: "#1b1f24"
+      md-sys-color-surface-container-low: "#1b1f24"
+      md-sys-color-surface-container: "#232830"
+      md-sys-color-surface-container-high: "#232830"
+      md-sys-color-surface-container-highest: "#2c3238"
+      md-sys-color-surface-variant: "#232830"
+      md-sys-color-on-surface: "#e4e9ed"
+      md-sys-color-on-surface-variant: "#9ba5ae"
+      md-sys-color-primary: "#ff3322"
+      md-sys-color-on-primary: "#ffffff"
+      md-sys-color-secondary: "#ff3322"
+      md-sys-color-on-secondary: "#ffffff"
+      md-sys-color-primary-container: "rgba(255, 51, 34, 0.18)"
+      md-sys-color-on-primary-container: "#ff6a5c"
+      md-sys-color-secondary-container: "rgba(255, 51, 34, 0.18)"
+      md-sys-color-on-secondary-container: "#ff6a5c"
+      md-sys-color-outline: "rgba(213, 220, 226, 0.28)"
+      md-sys-color-outline-variant: "rgba(213, 220, 226, 0.14)"
+      md-sys-color-background: "#1b1f24"
+      md-sys-color-on-background: "#e4e9ed"
+      md-menu-container-color: "#1b1f24"
+      md-list-container-color: "#1b1f24"
+      md-list-item-label-text-color: "#e4e9ed"
+      md-list-item-supporting-text-color: "#9ba5ae"
+      mdc-dialog-scrim-color: "rgba(2, 3, 4, 0.82)"
+      more-info-header-background: "#232830"
+      paper-dialog-background-color: "#1b1f24"
+      ha-badge-background-color: "#1b1f24"
+      ha-badge-border-color: "rgba(213, 220, 226, 0.28)"
+      ha-assist-chip-filled-container-color: "#2c3238"
+      chip-background-color: "#2c3238"
+      label-badge-background-color: "#1b1f24"
+      label-badge-text-color: "#e4e9ed"
+      label-badge-red: "#ff3322"
+      label-badge-blue: "#5f7b92"
+      label-badge-green: "#6fbf8a"
+      label-badge-yellow: "#e0a82a"
+      label-badge-grey: "#6d7780"
+      table-header-background-color: "#232830"
+      table-row-background-color: "#1b1f24"
+      table-row-alternative-background-color: "#232830"
+      data-table-background-color: "#1b1f24"
+      codemirror-property: "#ff6a5c"
+      codemirror-keyword: "#ff3322"
+      codemirror-string: "#e4e9ed"
+      codemirror-number: "#5f7b92"
+      codemirror-comment: "#6d7780"
+      history-unknown-color: "#2a3036"
+      history-unavailable-color: "#232830"
+      energy-grid-consumption-color: "#6fa3c7"
+      energy-grid-return-color: "#d5dce2"
+      energy-solar-color: "#e0a82a"
+      energy-battery-in-color: "#ff3322"
+      energy-battery-out-color: "#ff3322"
+      energy-gas-color: "#6fa3c7"
+      energy-water-color: "#5f7b92"
+      energy-non-fossil-color: "#6fbf8a"
+      gauge-color-green: "#6fbf8a"
+      graph-color-1: "#ff3322"
+      graph-color-2: "#d5dce2"
+      graph-color-3: "#7d8a96"
+      graph-color-4: "#e0150b"
+      graph-color-5: "#6fa3c7"
+      graph-color-6: "#f4f7fa"
+      graph-color-7: "#a1281f"
+      graph-color-8: "#4a525a"
+    light: *tm
+
+  card-mod-theme: Terminator
+  card-mod-card: |
+    {%- set c = config if config is defined else {} -%}
+    {%- set bp_ty = c.type | default('') -%}
+    {%- set cm = c.card_mod if (c.card_mod is defined and c.card_mod is mapping) else {} -%}
+    {%- set cls = cm.get('class', '') | string -%}
+    {%- if 'blueprint' in cls and bp_ty == 'picture-elements' and c.image is defined and c.image is string %}
+    {#- Lighting floor plan: hide the image, paint its alpha stencil in the theme colour, keep icons on top -#}
+    hui-image { opacity: 0; }
+    #root { position: relative; }
+    #root::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--tm-blueprint-line);
+      -webkit-mask: url("{{ c.image }}") center / 100% 100% no-repeat;
+      mask: url("{{ c.image }}") center / 100% 100% no-repeat;
+      pointer-events: none;
+    }
+    hui-state-icon-element, hui-icon-element { --mdc-icon-size: clamp(20px, 6.2vw, 34px) !important; }
+    {%- endif %}
+
+    /* ---------- every card: machined plate with a red laser edge ---------- */
+    ha-card {
+      position: relative;
+      overflow: hidden;
+      font-family: var(--tm-font);
+    }
+    ha-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0;
+      height: 2px; width: 40%;
+      background: linear-gradient(90deg, var(--tm-red-hot), transparent);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ---------- liquid-chrome, debossed headings ---------- */
+    @keyframes tm-liquid {
+      0%   { background-position: 0% 0; }
+      100% { background-position: -250% 0; }
+    }
+    :host(.type-heading) .content:not(.subtitle),
+    :host .card-header {
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-weight: 800;
+      background: linear-gradient(100deg, #6d7780 0%, #f4f7fa 20%, #8c96a0 38%, #ffffff 54%, #6d7780 74%, #d5dce2 100%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: tm-liquid var(--tm-shimmer, 7s) linear infinite;
+      filter: drop-shadow(0 1px 0 rgba(255,255,255,.12)) drop-shadow(0 -1px 0 rgba(0,0,0,.85));
+    }
+    :host(.type-heading) .container:has(.content.title)::after {
+      content: "";
+      order: 1;
+      flex: 1 1 24px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--tm-red), transparent);
+    }
+    :host(.type-heading) .badges { order: 2; }
+
+    /* ---------- TILE: riveted bar + glow follow live state colour ---------- */
+    :host(.type-tile) ha-card {
+      border-left: 4px solid color-mix(in srgb, var(--tile-color, var(--tm-chrome)) 85%, #000);
+    }
+    :host(.type-tile) ha-tile-icon {
+      filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tile-color) 65%, transparent));
+    }
+    @keyframes tm-pulse {
+      0%, 100% { box-shadow: 0 0 8px color-mix(in srgb, var(--tile-color) 40%, transparent),
+                             inset 0 0 10px color-mix(in srgb, var(--tile-color) 18%, transparent); }
+      50%      { box-shadow: 0 0 24px color-mix(in srgb, var(--tile-color) 80%, transparent),
+                             inset 0 0 22px color-mix(in srgb, var(--tile-color) 34%, transparent); }
+    }
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="unlocked"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="jammed"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="cover"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="alarm_control_panel"][data-state="triggered"]) {
+      animation: tm-pulse 2s ease-in-out infinite;
+    }
+
+    /* ---------- THERMOSTAT + WEATHER ---------- */
+    :host(.type-thermostat) ha-card { border-color: color-mix(in srgb, var(--tm-red-hot) 45%, transparent); }
+    :host(.type-thermostat) ha-state-control-climate-temperature {
+      filter: drop-shadow(0 0 9px color-mix(in srgb, var(--tm-red-hot) 55%, transparent));
+    }
+    :host(.type-thermostat) .title { text-transform: uppercase; letter-spacing: .14em; font-weight: 800; }
+    :host(.type-weather-forecast) .temp-attribute .temp {
+      text-shadow: 0 0 12px color-mix(in srgb, var(--tm-red-hot) 45%, transparent);
+    }

@@ -1,0 +1,469 @@
+# =====================================================================
+#  CHAMPAGNE - self-contained Home Assistant theme  (v3)
+#  File:   /config/themes/champagne.yaml
+#  Look:   a white limestone building lit at night - warm-white uplight on neutral
+#          charcoal plates, pearl-champagne foil capitals, marquee bulbs, rose accents.
+#          v3: no maroon, no brass-brown. v2.1 rules kept: buttons inside a panel stay flat (no border/line). A button-card is
+#          a panel only if a custom field holds a nested card; markdown is flat too.
+#          Per-card override: card_mod: { class: plate } or { class: flat }.
+#  Needs:  card-mod (HACS) for the foil edge, foil headings, marquee
+#          bulbs, tile glow and the Lighting floor-plan recolour. Without it
+#          you still get every colour, the stone cards and the background.
+#  Applies in Dark AND Light profile modes (same values in both).
+#  Knobs:  fl-foil (heading glint speed), fl-chase (bulb blink speed); "9999s" freezes either, fl-blueprint-line,
+#          fl-font / fl-font-head (local font stacks, no downloads).
+#  After saving: frontend.reload_themes, then hard-refresh the browser.
+#  Floor plan: picture-elements card with card_mod: { class: blueprint }.
+# =====================================================================
+Champagne:
+  modes:
+    dark: &fl
+      fl-ivory: "#fbf6e4"
+      fl-cream: "#f1e8c8"
+      fl-stone: "#d9cfae"
+      fl-olive: "#5a5336"
+      fl-umber: "#2b2716"
+      fl-night: "#070706"
+      fl-bulb: "#fff6d6"
+      fl-gold: "#e2cf9a"
+      fl-rose: "#e8a3a0"
+      fl-terracotta: "#d9705f"
+      fl-neon: "#5b7cff"
+      fl-blueprint-line: "#e2cf9a"
+      fl-chase: "1.6s"
+      fl-foil: "9s"
+      fl-champagne: "#fbf1cf"
+      fl-font: "\"Palatino Linotype\", Palatino, \"Book Antiqua\", Optima, Georgia, serif"
+      fl-font-head: "\"Trajan Pro\", Trajan, Didot, \"Bodoni 72\", \"Bodoni MT\", Copperplate, \"Copperplate Gothic Light\", \"Palatino Linotype\", Palatino, Georgia, serif"
+      fl-stone-plate: "linear-gradient(135deg, rgba(251, 246, 228, 0.10) 0%, rgba(251, 246, 228, 0.02) 38%, rgba(0, 0, 0, 0) 60%), linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0px, rgba(0, 0, 0, 0) 22px), radial-gradient(ellipse 85% 55% at 50% 125%, rgba(251, 241, 207, 0.17) 0%, rgba(251, 241, 207, 0) 100%), linear-gradient(0deg, #2f2d28 0%, #211f1b 55%, #161512 100%)"
+      fl-background: "radial-gradient(ellipse 55% 60% at 50% -12%, rgba(251, 241, 207, 0.20) 0%, rgba(226, 207, 154, 0.06) 50%, transparent 100%), radial-gradient(ellipse 70% 40% at 0% 108%, rgba(251, 241, 207, 0.12) 0%, transparent 100%), radial-gradient(ellipse 70% 40% at 100% 108%, rgba(251, 241, 207, 0.12) 0%, transparent 100%), linear-gradient(180deg, #0c0b09 0%, #050504 100%) fixed"
+      primary-color: "#e2cf9a"
+      accent-color: "#e8a3a0"
+      accent: "#e2cf9a"
+      dark-primary-color: "#a08c52"
+      light-primary-color: "#ecd392"
+      primary-text-color: "#f6f0de"
+      secondary-text-color: "#c4bda6"
+      text-primary-color: "#1c1810"
+      disabled-text-color: "#6e6a5a"
+      divider-color: "rgba(241, 232, 200, 0.14)"
+      primary-background-color: "#070706"
+      secondary-background-color: "#12110f"
+      error-color: "#d9705f"
+      warning-color: "#e0a82a"
+      success-color: "#9bb27a"
+      info-color: "#7f95d6"
+      ha-font-family-body: "\"Palatino Linotype\", Palatino, \"Book Antiqua\", Optima, Georgia, serif"
+      primary-font-family: "\"Palatino Linotype\", Palatino, \"Book Antiqua\", Optima, Georgia, serif"
+      paper-font-common-base_-_font-family: "\"Palatino Linotype\", Palatino, \"Book Antiqua\", Optima, Georgia, serif"
+      paper-font-body1_-_font-family: "\"Palatino Linotype\", Palatino, \"Book Antiqua\", Optima, Georgia, serif"
+      lovelace-background: "var(--fl-background)"
+      background-image: "var(--fl-background)"
+      ha-card-background: "var(--fl-stone-plate)"
+      card-background-color: "#1a1815"
+      ha-card-border-radius: "2px"
+      ha-card-border-width: "1px"
+      ha-card-border-color: "rgba(241, 232, 200, 0.28)"
+      ha-card-box-shadow: "0 12px 28px rgba(0, 0, 0, 0.8)"
+      ha-card-header-color: "#f1e8c8"
+      ha-card-header-font-size: "15px"
+      ha-card-header-font-family: "\"Trajan Pro\", Trajan, Didot, \"Bodoni 72\", \"Bodoni MT\", Copperplate, \"Copperplate Gothic Light\", \"Palatino Linotype\", Palatino, Georgia, serif"
+      ha-heading-card-title-color: "#f1e8c8"
+      ha-heading-card-title-font-size: "14px"
+      ha-heading-card-title-font-weight: "600"
+      ha-heading-card-subtitle-color: "#c4bda6"
+      mdc-theme-surface: "#1a1815"
+      ha-dialog-surface-background: "#1a1815"
+      ha-dialog-border-radius: "3px"
+      mdc-theme-primary: "#e2cf9a"
+      mdc-theme-on-primary: "#1c1810"
+      mdc-theme-text-primary-on-background: "#f6f0de"
+      app-header-background-color: "rgba(7, 7, 6, 0.92)"
+      app-header-text-color: "#f6f0de"
+      app-header-selection-bar-color: "#e2cf9a"
+      app-header-edit-background-color: "#2d2a25"
+      sidebar-background-color: "#0b0a09"
+      sidebar-text-color: "#c4bda6"
+      sidebar-icon-color: "#847f70"
+      sidebar-selected-text-color: "#fbf6e4"
+      sidebar-selected-icon-color: "#e2cf9a"
+      sidebar-selected-background-color: "rgba(241, 232, 200, 0.12)"
+      sidebar-menu-button-text-color: "#f6f0de"
+      input-fill-color: "rgba(251, 246, 228, 0.05)"
+      mdc-text-field-fill-color: "rgba(251, 246, 228, 0.05)"
+      input-ink-color: "#f6f0de"
+      input-label-ink-color: "#c4bda6"
+      code-editor-background-color: "#0f0e0c"
+      switch-checked-color: "#e2cf9a"
+      switch-checked-button-color: "#fbf6e4"
+      switch-checked-track-color: "#a08c52"
+      switch-unchecked-button-color: "#a89f80"
+      switch-unchecked-track-color: "#2d2a25"
+      slider-color: "#e2cf9a"
+      slider-track-color: "rgba(241, 232, 200, 0.22)"
+      state-icon-color: "#c4bda6"
+      state-active-color: "#e2cf9a"
+      state-inactive-color: "#807b69"
+      state-unavailable-color: "#55513f"
+      state-light-active-color: "#fff6d6"
+      state-switch-active-color: "#e2cf9a"
+      state-input_boolean-active-color: "#e2cf9a"
+      state-fan-active-color: "#f1e8c8"
+      state-media_player-active-color: "#e8a3a0"
+      state-lock-locked-color: "#f1e8c8"
+      state-lock-unlocked-color: "#d9705f"
+      state-lock-jammed-color: "#d9705f"
+      state-lock-open-color: "#d9705f"
+      state-lock-opening-color: "#e0a82a"
+      state-lock-unlocking-color: "#e0a82a"
+      state-lock-locking-color: "#e0a82a"
+      state-cover-open-color: "#d9705f"
+      state-cover-closed-color: "#f1e8c8"
+      state-cover-opening-color: "#e0a82a"
+      state-cover-closing-color: "#e0a82a"
+      state-binary_sensor-door-on-color: "#d9705f"
+      state-binary_sensor-door-off-color: "#f1e8c8"
+      state-binary_sensor-window-on-color: "#d9705f"
+      state-binary_sensor-window-off-color: "#f1e8c8"
+      state-binary_sensor-motion-on-color: "#e8a3a0"
+      state-binary_sensor-occupancy-on-color: "#e8a3a0"
+      state-alarm_control_panel-disarmed-color: "#f1e8c8"
+      state-alarm_control_panel-armed_home-color: "#e2cf9a"
+      state-alarm_control_panel-armed_away-color: "#e2cf9a"
+      state-alarm_control_panel-armed_night-color: "#e2cf9a"
+      state-alarm_control_panel-arming-color: "#e0a82a"
+      state-alarm_control_panel-pending-color: "#e0a82a"
+      state-alarm_control_panel-triggered-color: "#d9705f"
+      state-person-home-color: "#f1e8c8"
+      state-person-not_home-color: "#807b69"
+      state-device_tracker-home-color: "#f1e8c8"
+      state-climate-heat-color: "#e0a040"
+      state-climate-cool-color: "#5b7cff"
+      state-climate-auto-color: "#e8a3a0"
+      state-climate-heat_cool-color: "#e8a3a0"
+      state-climate-fan_only-color: "#f1e8c8"
+      state-climate-dry-color: "#e0a82a"
+      state-climate-idle-color: "#807b69"
+      state-sun-above_horizon-color: "#fff6d6"
+      state-sun-below_horizon-color: "#807b69"
+      ha-color-fill-primary-quiet-resting: "color-mix(in srgb, #e2cf9a 18%, transparent)"
+      ha-color-fill-primary-quiet-hover: "color-mix(in srgb, #e2cf9a 28%, transparent)"
+      ha-color-fill-primary-quiet-active: "color-mix(in srgb, #e2cf9a 18%, transparent)"
+      ha-color-fill-primary-normal-resting: "color-mix(in srgb, #e2cf9a 28%, transparent)"
+      ha-color-fill-primary-normal-hover: "color-mix(in srgb, #e2cf9a 36%, transparent)"
+      ha-color-fill-primary-normal-active: "color-mix(in srgb, #e2cf9a 28%, transparent)"
+      ha-color-on-primary-quiet: "#ecd392"
+      ha-color-on-primary-normal: "#fbf6e4"
+      ha-color-border-primary-quiet: "color-mix(in srgb, #e2cf9a 45%, transparent)"
+      ha-color-border-primary-normal: "color-mix(in srgb, #e2cf9a 65%, transparent)"
+      ha-color-fill-neutral-quiet-resting: "color-mix(in srgb, #f1e8c8 4%, transparent)"
+      ha-color-fill-neutral-quiet-hover: "color-mix(in srgb, #f1e8c8 9%, transparent)"
+      ha-color-fill-neutral-quiet-active: "color-mix(in srgb, #f1e8c8 6%, transparent)"
+      ha-color-fill-neutral-normal-resting: "color-mix(in srgb, #f1e8c8 10%, transparent)"
+      ha-color-fill-neutral-normal-hover: "color-mix(in srgb, #f1e8c8 16%, transparent)"
+      ha-color-fill-neutral-normal-active: "color-mix(in srgb, #f1e8c8 12%, transparent)"
+      ha-color-on-neutral-quiet: "#c4bda6"
+      ha-color-on-neutral-normal: "#c4bda6"
+      ha-color-border-neutral-quiet: "color-mix(in srgb, #f1e8c8 14%, transparent)"
+      ha-color-border-neutral-normal: "color-mix(in srgb, #f1e8c8 28%, transparent)"
+      ha-color-surface-default: "#1a1815"
+      ha-color-surface-low: "#070706"
+      ha-color-on-surface-default: "#f6f0de"
+      ha-color-text-primary: "#f6f0de"
+      ha-color-text-secondary: "#c4bda6"
+      ha-color-text-link: "#ecd392"
+      ha-color-form-background: "rgba(251, 246, 228, 0.05)"
+      ha-color-form-background-hover: "rgba(251, 246, 228, 0.08)"
+      ha-color-form-background-disabled: "rgba(251, 246, 228, 0.02)"
+      ha-color-text-disabled: "#6e6a5a"
+      dialog-backdrop-filter: "none"
+      ha-color-primary-05: "#1d190d"
+      ha-color-primary-10: "#39321a"
+      ha-color-primary-20: "#5f5427"
+      ha-color-primary-30: "#867638"
+      ha-color-primary-40: "#b09f56"
+      ha-color-primary-50: "#e2cf9a"
+      ha-color-primary-60: "#ebdcb3"
+      ha-color-primary-70: "#f1e6c6"
+      ha-color-primary-80: "#f6eed7"
+      ha-color-primary-90: "#faf5e6"
+      ha-color-primary-95: "#fdfaf2"
+      ha-color-neutral-05: "#060605"
+      ha-color-neutral-10: "#0e0d0b"
+      ha-color-neutral-20: "#161512"
+      ha-color-neutral-30: "#211f1b"
+      ha-color-neutral-40: "#2f2d28"
+      ha-color-neutral-50: "#45423a"
+      ha-color-neutral-60: "#625e53"
+      ha-color-neutral-70: "#847f70"
+      ha-color-neutral-80: "#aea999"
+      ha-color-neutral-90: "#d6d1c2"
+      ha-color-neutral-95: "#eeebe2"
+      clear-background-color: "#070706"
+      text-light-primary-color: "#f6f0de"
+      outline-color: "rgba(241, 232, 200, 0.28)"
+      scrollbar-thumb-color: "#5a5336"
+      ha-section-title-color: "#f6f0de"
+      app-header-edit-text-color: "#f6f0de"
+      sidebar-menu-button-background-color: "transparent"
+      sidebar-border-color: "rgba(241, 232, 200, 0.28)"
+      state-icon-unavailable-color: "#55513f"
+      state-on-color: "#e2cf9a"
+      state-off-color: "#807b69"
+      state-light-inactive-color: "#807b69"
+      state-icon-active-color: "#e2cf9a"
+      paper-item-icon-color: "#807b69"
+      state-climate-off-color: "#807b69"
+      state-update-active-color: "#e0a82a"
+      state-fan-inactive-color: "#807b69"
+      red-color: "#d9705f"
+      pink-color: "#e8a3a0"
+      purple-color: "#a592b8"
+      deep-purple-color: "#7e6b94"
+      indigo-color: "#7a86b8"
+      blue-color: "#7f95d6"
+      light-blue-color: "#a9b8e6"
+      cyan-color: "#8fb8c4"
+      teal-color: "#7fae9c"
+      green-color: "#9bb27a"
+      light-green-color: "#a9c48a"
+      lime-color: "#c4c47a"
+      yellow-color: "#e4c577"
+      amber-color: "#e0a82a"
+      orange-color: "#d98f3f"
+      deep-orange-color: "#d9705f"
+      brown-color: "#8a6a44"
+      light-grey-color: "#c4bda6"
+      grey-color: "#807b69"
+      dark-grey-color: "#2d2a25"
+      blue-grey-color: "#807b69"
+      disabled-color: "#55513f"
+      switch-unchecked-color: "#807b69"
+      slider-secondary-color: "rgba(226, 207, 154, 0.30)"
+      slider-bar-color: "rgba(226, 207, 154, 0.30)"
+      paper-slider-knob-color: "#e2cf9a"
+      paper-slider-active-color: "#e2cf9a"
+      paper-slider-container-color: "#2d2a25"
+      control-slider-color: "#e2cf9a"
+      control-slider-background: "#2d2a25"
+      control-slider-background-opacity: "1"
+      control-select-color: "#e2cf9a"
+      control-select-background: "#2d2a25"
+      control-select-background-opacity: "1"
+      control-button-background-color: "#2d2a25"
+      control-button-icon-color: "#c4bda6"
+      control-button-focused-icon-color: "#f6f0de"
+      mdc-ripple-color: "#e2cf9a"
+      mdc-checkbox-unchecked-color: "#c4bda6"
+      mdc-radio-unchecked-color: "#c4bda6"
+      mdc-button-outline-color: "rgba(241, 232, 200, 0.28)"
+      wa-form-control-background-color: "rgba(251, 246, 228, 0.05)"
+      wa-form-control-border-color: "rgba(241, 232, 200, 0.28)"
+      wa-form-control-value-color: "#f6f0de"
+      wa-form-control-placeholder-color: "#c4bda6"
+      wa-focus-ring-color: "#e2cf9a"
+      md-sys-color-surface: "#1a1815"
+      md-sys-color-surface-dim: "#1a1815"
+      md-sys-color-surface-bright: "#2d2a25"
+      md-sys-color-surface-container-lowest: "#1a1815"
+      md-sys-color-surface-container-low: "#1a1815"
+      md-sys-color-surface-container: "#221f1b"
+      md-sys-color-surface-container-high: "#221f1b"
+      md-sys-color-surface-container-highest: "#2d2a25"
+      md-sys-color-surface-variant: "#221f1b"
+      md-sys-color-on-surface: "#f6f0de"
+      md-sys-color-on-surface-variant: "#c4bda6"
+      md-sys-color-primary: "#e2cf9a"
+      md-sys-color-on-primary: "#1c1810"
+      md-sys-color-secondary: "#e2cf9a"
+      md-sys-color-on-secondary: "#1c1810"
+      md-sys-color-primary-container: "rgba(226, 207, 154, 0.18)"
+      md-sys-color-on-primary-container: "#ecd392"
+      md-sys-color-secondary-container: "rgba(226, 207, 154, 0.18)"
+      md-sys-color-on-secondary-container: "#ecd392"
+      md-sys-color-outline: "rgba(241, 232, 200, 0.28)"
+      md-sys-color-outline-variant: "rgba(241, 232, 200, 0.14)"
+      md-sys-color-background: "#1a1815"
+      md-sys-color-on-background: "#f6f0de"
+      md-menu-container-color: "#1a1815"
+      md-list-container-color: "#1a1815"
+      md-list-item-label-text-color: "#f6f0de"
+      md-list-item-supporting-text-color: "#c4bda6"
+      mdc-dialog-scrim-color: "rgba(4, 3, 1, 0.84)"
+      more-info-header-background: "#221f1b"
+      paper-dialog-background-color: "#1a1815"
+      ha-badge-background-color: "#1a1815"
+      ha-badge-border-color: "rgba(241, 232, 200, 0.28)"
+      ha-assist-chip-filled-container-color: "#2d2a25"
+      chip-background-color: "#2d2a25"
+      label-badge-background-color: "#1a1815"
+      label-badge-text-color: "#f6f0de"
+      label-badge-red: "#d9705f"
+      label-badge-blue: "#7f95d6"
+      label-badge-green: "#9bb27a"
+      label-badge-yellow: "#e0a82a"
+      label-badge-grey: "#807b69"
+      table-header-background-color: "#221f1b"
+      table-row-background-color: "#1a1815"
+      table-row-alternative-background-color: "#221f1b"
+      data-table-background-color: "#1a1815"
+      codemirror-property: "#ecd392"
+      codemirror-keyword: "#e2cf9a"
+      codemirror-string: "#f6f0de"
+      codemirror-number: "#7f95d6"
+      codemirror-comment: "#807b69"
+      history-unknown-color: "#2d2a25"
+      history-unavailable-color: "#221f1b"
+      energy-grid-consumption-color: "#5b7cff"
+      energy-grid-return-color: "#e2cf9a"
+      energy-solar-color: "#e0a82a"
+      energy-battery-in-color: "#e8a3a0"
+      energy-battery-out-color: "#e8a3a0"
+      energy-gas-color: "#5b7cff"
+      energy-water-color: "#7f95d6"
+      energy-non-fossil-color: "#9bb27a"
+      gauge-color-green: "#9bb27a"
+      graph-color-1: "#e2cf9a"
+      graph-color-2: "#e8a3a0"
+      graph-color-3: "#5b7cff"
+      graph-color-4: "#9bb27a"
+      graph-color-5: "#f4b8e0"
+      graph-color-6: "#f1e8c8"
+      graph-color-7: "#d9705f"
+      graph-color-8: "#a89f80"
+    light: *fl
+
+  card-mod-theme: Champagne
+  card-mod-card: |
+    {%- set c = config if config is defined else {} -%}
+    {%- set bp_ty = c.type | default('') -%}
+    {%- set cm = c.card_mod if (c.card_mod is defined and c.card_mod is mapping) else {} -%}
+    {%- set cls = cm.get('class', '') | string -%}
+    {#- A button-card is a PANEL only if one of its custom fields holds a nested card; otherwise it is a button.
+        Markdown cards count as flat too. Override per card with card_mod: {{ class: plate }} or {{ class: flat }}. -#}
+    {%- set ns = namespace(outer=false) -%}
+    {%- if c.custom_fields is defined and c.custom_fields is mapping -%}
+    {%- for k, v in c.custom_fields.items() -%}
+    {%- if v is mapping and v.card is defined -%}{%- set ns.outer = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- endif -%}
+    {%- set inner_btn = ('flat' in cls) or ('plate' not in cls and ((bp_ty == 'custom:button-card' and not ns.outer) or bp_ty == 'markdown')) -%}
+    {%- if 'blueprint' in cls and bp_ty == 'picture-elements' and c.image is defined and c.image is string %}
+    {#- Lighting floor plan: hide the image, paint its alpha stencil in the theme colour, keep icons on top -#}
+    hui-image { opacity: 0; }
+    #root { position: relative; }
+    #root::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--fl-blueprint-line);
+      -webkit-mask: url("{{ c.image }}") center / 100% 100% no-repeat;
+      mask: url("{{ c.image }}") center / 100% 100% no-repeat;
+      pointer-events: none;
+    }
+    hui-state-icon-element, hui-icon-element { --mdc-icon-size: clamp(20px, 6.2vw, 34px) !important; }
+    {%- endif %}
+
+    {%- if inner_btn %}
+    {#- Buttons inside a panel stay flat: no border, no shadow, no plate - just a soft fill -#}
+    ha-card {
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 3px;
+      background: rgba(255, 244, 214, 0.05);
+      font-family: var(--fl-font);
+    }
+    {%- else %}
+    /* ---------- panels: black-and-gold plate, champagne foil edge ---------- */
+    ha-card {
+      position: relative;
+      overflow: hidden;
+      font-family: var(--fl-font);
+    }
+    ha-card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--fl-gold) 18%, var(--fl-champagne) 50%, var(--fl-gold) 82%, transparent 100%);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--fl-gold) 55%, transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+    {%- endif %}
+
+    /* ---------- gold-foil capitals, with a slow glint sweeping across ---------- */
+    @keyframes fl-foil {
+      0%   { background-position: 0% 0; }
+      100% { background-position: -250% 0; }
+    }
+    :host(.type-heading) .content:not(.subtitle),
+    :host .card-header {
+      font-family: var(--fl-font-head);
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-weight: 600;
+      background: linear-gradient(100deg, #8f8666 0%, #e2cf9a 18%, #fffaf0 30%, #e2cf9a 42%, #8f8666 60%, #e2cf9a 78%, #fbf1cf 90%, #8f8666 100%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: fl-foil var(--fl-foil, 9s) linear infinite;
+      filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.85));
+    }
+    :host(.type-heading) .container:has(.content.title)::after {
+      content: "";
+      order: 1;
+      flex: 1 1 24px;
+      height: 3px;
+      border-top: 1px solid rgba(226, 207, 154, 0.8);
+      border-bottom: 1px solid rgba(226, 207, 154, 0.3);
+    }
+    :host(.type-heading) .badges { order: 2; }
+
+    /* ---------- TILE: icon glow follows the live state colour ---------- */
+    :host(.type-tile) ha-tile-icon {
+      filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tile-color) 60%, transparent));
+    }
+    /* marquee bulbs along the top edge of anything that is switched on */
+    @keyframes fl-bulbs {
+      0%, 49%   { opacity: 1; }
+      50%, 100% { opacity: .45; }
+    }
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-state="on"])::after {
+      content: "";
+      position: absolute;
+      left: 10px; right: 10px; top: 4px;
+      height: 6px;
+      background: radial-gradient(circle 2px at 50% 50%, #fff3c4 0%, rgba(255, 243, 196, .55) 60%, transparent 100%) 0 0 / 12px 6px repeat-x;
+      pointer-events: none;
+      z-index: 3;
+      animation: fl-bulbs var(--fl-chase, 1.6s) steps(1) infinite;
+    }
+    @keyframes fl-pulse {
+      0%, 100% { box-shadow: 0 0 6px color-mix(in srgb, var(--tile-color) 35%, transparent),
+                             inset 0 0 8px color-mix(in srgb, var(--tile-color) 14%, transparent); }
+      50%      { box-shadow: 0 0 20px color-mix(in srgb, var(--tile-color) 70%, transparent),
+                             inset 0 0 18px color-mix(in srgb, var(--tile-color) 28%, transparent); }
+    }
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="unlocked"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="lock"][data-state="jammed"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="cover"][data-state="open"]),
+    :host(.type-tile) ha-card:has(ha-tile-icon[data-domain="alarm_control_panel"][data-state="triggered"]) {
+      animation: fl-pulse 3s ease-in-out infinite;
+    }
+
+    /* ---------- THERMOSTAT + WEATHER ---------- */
+    :host(.type-thermostat) ha-state-control-climate-temperature {
+      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--fl-gold) 45%, transparent));
+    }
+    :host(.type-thermostat) .title {
+      font-family: var(--fl-font-head);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+    }
+    :host(.type-weather-forecast) .temp-attribute .temp {
+      text-shadow: 0 0 10px color-mix(in srgb, var(--fl-bulb) 40%, transparent);
+    }
